@@ -1,0 +1,51 @@
+# ===== Secrets / environment =====
+.env
+*.env
+
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*.pyc
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+env/
+.python-version
+
+# ===== Jupyter =====
+.ipynb_checkpoints/
+
+# ===== Logs =====
+*.log
+logs/
+
+# ===== Model weights & training artifacts =====
+# (do NOT commit large binaries; use `git add -f <file>` only when a
+#  file is explicitly intended for release, e.g. small GGUF releases)
+*.safetensors
+*.gguf
+*.ckpt
+*.pt
+*.pth
+*.onnx
+*.h5
+*.bin
+checkpoints/
+outputs/
+wandb/
+runs/
+mlruns/
+hf_cache/
+.cache/
+
+# ===== Data caches =====
+*.npy
+*.npz
+
+# ===== OS / editor =====
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
