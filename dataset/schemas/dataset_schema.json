@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "dataset_schema/v1.0.0",
+  "title": "Qwen3.5-4B Distillation SFT record (JSONL)",
+  "description": "One line = one training candidate. Human-approved records only may enter train/validation/test splits. See docs/dataset-design.md for the full contract.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "schema_version",
+    "task_category",
+    "difficulty",
+    "messages",
+    "teacher_model",
+    "approval_status",
+    "human_approved",
+    "verification_status",
+    "source",
+    "tags",
+    "created_at"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{7,63}$",
+      "description": "Globally unique, stable identifier. Recommended format: <category-short>-<yyyymmdd>-<seq>, e.g. debug-20260920-a1b2."
+    },
+    "schema_version": {
+      "const": "1.0.0",
+      "description": "Schema contract version. Records with other versions are rejected by the validator."
+    },
+    "task_category": {
+      "enum": [
+        "python-coding",
+        "debugging",
+        "code-explanation",
+        "algorithmic-reasoning",
+        "software-engineering",
+        "repo-reasoning",
+        "architecture-design",
+        "testing-qa",
+        "security-reasoning",
+        "agent-tooling-coding",
+        "refactoring",
+        "error-diagnosis"
+      ],
+      "description": "Primary category of the task. Exactly one per record; secondary aspects go into tags."
+    },
+    "difficulty": {
+      "enum": ["easy", "medium", "hard", "expert"],
+      "description": "easy = single-step; medium = multi-step or moderate code; hard = multi-step with edge cases/deep debugging; expert = system-level design, deep security or complex algorithms. The pipeline PREFERS hard/expert; distribution is measured, never forced."
+    },
+    "messages": {
+      "type": "array",
+      "minItems": 2,
+      "description": "Conversation in Qwen3.5 chat-template order. Text-only SFT: every content MUST be a plain string (no multimodal part arrays in v1).",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["role", "content"],
+        "properties": {
+          "role": { "enum": ["system", "user", "assistant"] },
+          "content": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Non-empty message body. Assistant content is the final answer; reasoning lives inside it (no duplicated answer fields elsewhere)."
+          }
+        }
+      }
+    },
+    "teacher_model": {
+      "type": "string",
+      "minLength": 1,
+      "examples": ["deepseek-v4.1-flash"],
+      "description": "Model that produced the assistant draft. Never trusted by itself: the human approval workflow decides entry into training."
+    },
+    "approval_status": {
+      "enum": ["raw", "rejected", "needs_revision", "approved"],
+      "description": "raw = unreviewed; needs_revision = awaiting human fix + re-review; rejected = not usable; approved = cleared for training. Only 'approved' may enter splits."
+    },
+    "human_approved": {
+      "type": "boolean",
+      "description": "Must be true if and only if approval_status == 'approved'. A DeepSeek answer is never assumed correct."
+    },
+    "verification_status": {
+      "enum": ["unverified", "syntax_checked", "executed", "human_verified"],
+      "description": "unverified = only read; syntax_checked = parsed/compiled (AST/py_compile or equivalent); executed = run against concrete inputs with observed output; human_verified = human confirmed correctness. Records with approval_status == 'approved' MUST have a status other than 'unverified'."
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type"],
+      "properties": {
+        "type": {
+          "enum": ["workbuddy_session", "manual"],
+          "description": "workbuddy_session = captured from a human-supervised teacher session; manual = human-authored or human-rewritten content."
+        },
+        "ref": {
+          "type": "string",
+          "description": "Optional provenance pointer (session/date/note reference). Must not contain credentials."
+        }
+      }
+    },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "uniqueItems": true,
+      "description": "Free-form lowercase tags for filtering/stats (e.g. 'asyncio', 'sql', 'edge-cases', 'security-review'). No secrets."
+    },
+    "created_at": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?(Z|[+-][0-9]{2}:[0-9]{2})$",
+      "description": "ISO 8601 timestamp; UTC ('Z') recommended."
+    }
+  }
+}

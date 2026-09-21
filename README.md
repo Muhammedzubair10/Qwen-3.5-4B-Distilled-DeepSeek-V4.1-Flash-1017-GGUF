@@ -23,6 +23,13 @@ A research project focused on fine-tuning **Qwen3.5-4B** for coding, software-en
 
 - **GGUF Q4_K_M** quantization, for local inference on an **8 GB RAM laptop without a GPU**.
 
+## Dataset (Phase 2)
+
+Human-supervised SFT pipeline with a versioned JSONL schema, deterministic
+validation, duplicate detection, and reproducible splits. See
+[`dataset/README.md`](./dataset/README.md) and
+[`docs/dataset-design.md`](./docs/dataset-design.md).
+
 ## Phase 1 result — environment validation: PASS
 
 Validated in Google Colab on a free **Tesla T4** (14.56 GB VRAM, CUDA 12.8):
