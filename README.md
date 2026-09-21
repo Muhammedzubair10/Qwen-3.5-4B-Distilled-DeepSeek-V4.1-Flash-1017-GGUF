@@ -23,6 +23,17 @@ A research project focused on fine-tuning **Qwen3.5-4B** for coding, software-en
 
 - **GGUF Q4_K_M** quantization, for local inference on an **8 GB RAM laptop without a GPU**.
 
+## Phase 1 result — environment validation: PASS
+
+Validated in Google Colab on a free **Tesla T4** (14.56 GB VRAM, CUDA 12.8):
+
+- Python 3.13.15 · PyTorch 2.8.0+cu128 · Torchvision 0.23.0+cu128
+- Unsloth 2026.9.7 · Transformers 5.2.0
+- `Qwen/Qwen3.5-4B` loaded via Unsloth (`FastVisionModel`, 4-bit); `Qwen3VLProcessor` loaded
+- Chat template renders; minimal coding/reasoning generation completed with non-empty output
+
+Notebook: [`notebooks/01_qwen35_4b_environment_check.ipynb`](./notebooks/01_qwen35_4b_environment_check.ipynb) (diagnostics only — no training artifacts).
+
 ## License
 
 Project code is released under the [Apache License 2.0](./LICENSE). Third-party model weights (teacher and student) remain subject to their own licenses.
