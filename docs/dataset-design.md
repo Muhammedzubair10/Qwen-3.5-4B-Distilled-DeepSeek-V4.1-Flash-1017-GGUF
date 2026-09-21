@@ -57,6 +57,12 @@ Directory lifecycle:
 | `dataset/reviewed/` | Human-rejected (`rejected`), fix-in-progress (`needs_revision`) |
 | `dataset/approved/` | Human-approved, verification-checked records |
 | `dataset/splits/` | Generated `train/validation/test.jsonl` + manifest + test lock |
+| `dataset/templates/` | The ingestion JSON **template** (not a data file) |
+
+The exact human-approved ingestion procedure (WorkBuddy → human review →
+explicit approval → `scripts/ingest_approved.py`) is specified in
+[`docs/teacher-data-workflow.md`](./teacher-data-workflow.md). OpenCode does
+not generate or approve teacher examples.
 
 ## 4. Schema (v1.0.0)
 

@@ -1,0 +1,16 @@
+{
+  "_READ_ME": "TEMPLATE ONLY - NOT a training example. Copy this file, replace every REPLACE_ME value, save it anywhere (e.g. a temp folder), and run: python scripts/ingest_approved.py <your-file.json> . Ingestion REJECTS templates left unchanged (approval gate + placeholder/length checks). Do not commit copies containing real content to dataset/ - ingestion writes the canonical record for you.",
+  "user_prompt": "REPLACE_ME_WITH_THE_EXACT_USER_PROMPT",
+  "assistant_response": "REPLACE_ME_WITH_THE_FINAL_APPROVED_TEACHER_RESPONSE_VERBATIM",
+  "system_instruction": "OPTIONAL_REPLACE_OR_REMOVE_THIS_KEY",
+  "teacher_model": "deepseek-v4.1-flash",
+  "source_type": "workbuddy_session",
+  "source_ref": "OPTIONAL_REPLACE_WITH_SESSION_REFERENCE",
+  "task_category": "REPLACE_ME_WITH_ONE_OF_python-coding|debugging|code-explanation|algorithmic-reasoning|software-engineering|repo-reasoning|architecture-design|testing-qa|security-reasoning|agent-tooling-coding|refactoring|error-diagnosis",
+  "difficulty": "REPLACE_ME_WITH_hard|expert|medium|easy",
+  "tags": ["REPLACE_ME", "OPTIONAL_REMOVE_OR_KEEP"],
+  "human_approved": false,
+  "verification_status": "REPLACE_ME_WITH_syntax_checked|executed|human_verified|unverified",
+  "id": "OPTIONAL_LEAVE_OUT_TO_AUTOGENERATE",
+  "created_at": "OPTIONAL_ISO8601_LIKE_2026-09-21T10:00:00Z"
+}

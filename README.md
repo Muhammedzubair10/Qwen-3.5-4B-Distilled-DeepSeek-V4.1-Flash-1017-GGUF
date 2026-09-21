@@ -26,7 +26,10 @@ A research project focused on fine-tuning **Qwen3.5-4B** for coding, software-en
 ## Dataset (Phase 2)
 
 Human-supervised SFT pipeline with a versioned JSONL schema, deterministic
-validation, duplicate detection, and reproducible splits. See
+validation, duplicate detection, and reproducible splits. Teacher examples are
+ingested only after explicit human approval
+(`scripts/ingest_approved.py` — see
+[`docs/teacher-data-workflow.md`](./docs/teacher-data-workflow.md)). See
 [`dataset/README.md`](./dataset/README.md) and
 [`docs/dataset-design.md`](./docs/dataset-design.md).
 

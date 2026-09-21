@@ -23,7 +23,12 @@ Human-supervised SFT dataset for the Qwen3.5-4B distillation project.
 **Quick start**
 
 ```bash
+# ingest ONE human-approved WorkBuddy example (see dataset/templates/ingest_template.json)
+python scripts/ingest_approved.py <input.json> [--dry-run]
+
 python scripts/validate_dataset.py     # validate raw + reviewed + approved + splits
 python scripts/dataset_stats.py        # statistics (no model/GPU needed)
 python scripts/check_duplicates.py     # report-only duplicate scan
 ```
+
+Workflow & rules: [`docs/teacher-data-workflow.md`](../docs/teacher-data-workflow.md).
