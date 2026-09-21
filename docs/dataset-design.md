@@ -61,8 +61,12 @@ Directory lifecycle:
 
 The exact human-approved ingestion procedure (WorkBuddy → human review →
 explicit approval → `scripts/ingest_approved.py`) is specified in
-[`docs/teacher-data-workflow.md`](./teacher-data-workflow.md). OpenCode does
-not generate or approve teacher examples.
+[`docs/teacher-data-workflow.md`](./teacher-data-workflow.md). The
+collection methodology — task taxonomy and distributions, verification and
+rejection criteria, prompt diversity, contamination policy, the first-100
+calibration stage, and scaling — is specified in
+[`docs/dataset-collection-protocol.md`](./dataset-collection-protocol.md).
+OpenCode does not generate or approve teacher examples.
 
 ## 4. Schema (v1.0.0)
 
