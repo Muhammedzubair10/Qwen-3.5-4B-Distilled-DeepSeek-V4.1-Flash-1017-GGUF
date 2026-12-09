@@ -34,14 +34,14 @@ provenance, duplication, fabrication and plan conformance — not execution.
 ## Duplicate policy
 
 - v1: 5,800 unique prompts; exact-prompt dedup against all prior batches.
-- v2: 5,000 unique prompts; 50/50 shard gates and a full-corpus 8-word shingle
+- v2: 5,200 unique prompts; 52/52 shard gates and a full-corpus 8-word shingle
   scan. The official gate metric found **0 pairs at or above 0.20**, with the
   worst remaining pair at **0.1944**.
 
 ## Integrity
 
 - v1 resolves all 5,800 IDs to the exact source `user_prompt`; 0 mismatches.
-- v2 has 0 part-to-merge drift across all 50 shards and 5,000 unique IDs.
+- v2 has 0 part-to-merge drift across all 52 shards and 5,200 unique IDs.
 - Both releases ship SHA-256 checksums and per-version stats.
 - The teacher name is normalized to `DeepSeek-V4.1-Flash-1017` in the released
   records. Private source batches retain the historical name; release builders
@@ -57,11 +57,10 @@ provenance, duplication, fabrication and plan conformance — not execution.
 - Upstream teacher/student terms still apply; the dataset license does not grant
   model-weight rights.
 
-## Pending work
+## Completion
 
-Hermes is generating the final **200 records** for the 5,200-record v2 target.
-They will be added as a v2 update. Kimi completed the earlier W10-S02/W10-S03
-shards; the final 200 are not Kimi work.
+The v2 corpus is complete at 5,200 records. Kimi completed W10-S02/W10-S03;
+Hermes completed the final W11-S01/W11-S02 shards.
 
 ## License
 

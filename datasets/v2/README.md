@@ -18,20 +18,19 @@ tags:
 
 # Qwen 3.5 4B Distilled — Trajectory v1 Corpus v2
 
-A 5,000-record multi-turn, tool-using training corpus for distilling
-**DeepSeek-V4.1-Flash-1017** into **Qwen 3.5 4B**. The v2 target is 5,200 records;
-the final 200 are in progress by Hermes and will be published as a v2 update.
-This is the `trajectory-v1` schema: multi-turn conversations with typed tool
-calls, paired tool results, outcomes, and verification blocks. It is a separate
-corpus from the legacy one-shot SFT v1 (5,800 records) and is **not** mixed into
-it.
+A 5,200-record multi-turn, tool-using training corpus for distilling
+**DeepSeek-V4.1-Flash-1017** into **Qwen 3.5 4B**. The v2 corpus is complete at
+5,200 records. This is the `trajectory-v1` schema: multi-turn conversations with
+typed tool calls, paired tool results, outcomes, and verification blocks. It is a
+separate corpus from the legacy one-shot SFT v1 (5,800 records) and is **not**
+mixed into it.
 
 ## Status — read this before training
 
 | Property | Value |
 |---|---|
-| Records | 5,000 published (5,200 target; final 200 in progress by Hermes) |
-| IDs | `TRJ-0001`–`TRJ-5000` in this release |
+| Records | **5,200** |
+| IDs | `TRJ-0001`–`TRJ-5200` |
 | Schema | `trajectory-v1` — multi-turn, tool-using |
 | Teacher | `DeepSeek-V4.1-Flash-1017` |
 | Source | `Tokenrouter` |
@@ -47,15 +46,14 @@ teacher data that teaches tool-use patterns, not verified execution.
 
 ## Release scope
 
-This release contains the 5,000 records from the completed 50-shard plan.
-Hermes is generating two additional shards (200 records) to reach the 5,200 v2
-target. Those will be added as a v2 update; this release does not claim them.
+This release contains the complete 5,200-record v2 corpus: the original
+50-shard plan plus Hermes’s two additional shards (W11-S01 and W11-S02).
 
 ## Files
 
 | File | Contents |
 |---|---|
-| `train.jsonl` | 5,000 records, full schema, one JSON object per line |
+| `train.jsonl` | 5,200 records, full schema, one JSON object per line |
 | `train.parquet` | The same records, complex fields JSON-serialized |
 | `stats.json` | Counts by category, difficulty, shape, verification |
 | `dataset_info.json` | LLaMA-Factory field mapping |
@@ -68,7 +66,7 @@ Every record is one JSONL line with exactly these fields:
 
 | Field | Type | Meaning |
 |---|---|---|
-| `id` | string | `TRJ-0001`–`TRJ-5000` in this release; `TRJ-5001`–`TRJ-5200` reserved for the pending 200 |
+| `id` | string | `TRJ-0001`–`TRJ-5200` |
 | `schema_version` | string | `trajectory-v1` |
 | `record_type` | string | `trajectory` |
 | `task_category` | string | One of the 12 categories below |
@@ -95,41 +93,41 @@ Complex fields (`tags`, `environment`, `tools`, `constraints`, `messages`, `outc
 
 | Category | Records |
 |---|---:|
-| terminal-environment | 700 |
-| instruction-following | 700 |
-| metacognitive-control | 650 |
-| agentic-planning-tool | 600 |
-| codebase-scale | 500 |
-| evidence-based-debugging | 450 |
-| quantitative-reasoning | 300 |
-| specification-ambiguity | 300 |
-| data-analysis-sql | 300 |
-| calibration-abstention | 250 |
-| incident-reliability | 150 |
-| security-judgment | 100 |
+| terminal-environment | 728 |
+| instruction-following | 728 |
+| metacognitive-control | 676 |
+| agentic-planning-tool | 624 |
+| codebase-scale | 520 |
+| evidence-based-debugging | 468 |
+| quantitative-reasoning | 312 |
+| specification-ambiguity | 312 |
+| data-analysis-sql | 312 |
+| calibration-abstention | 260 |
+| incident-reliability | 156 |
+| security-judgment | 104 |
 
 ### By difficulty
 
 | Difficulty | Records |
 |---|---:|
-| easy | 500 |
-| medium | 1,250 |
-| hard | 2,000 |
-| expert | 1,250 |
+| easy | 520 |
+| medium | 1,300 |
+| hard | 2,080 |
+| expert | 1,300 |
 
 ### By shape
 
 | Shape | Records |
 |---|---:|
-| tool_trajectory | 3,350 |
-| single_turn | 1,250 |
-| multi_turn | 400 |
+| tool_trajectory | 3,484 |
+| single_turn | 1,300 |
+| multi_turn | 416 |
 
 ### By verification
 
 | Status | Records |
 |---|---:|
-| unverified | 5,000 |
+| unverified | 5,200 |
 
 ## Usage
 
@@ -181,7 +179,7 @@ ds = ds.map(parse_record)
 ## Provenance and integrity
 
 - Source: 50 authoring shards across 10 waves, built with deterministic category and difficulty quotas.
-- All 5,000 `id` values resolve to the exact `messages[1].content` in their source shard; all 5,000 prompts are unique.
+- All 5,200 `id` values resolve to the exact `messages[1].content` in their source shard; all 5,200 prompts are unique.
 - Every response contains at least one fenced code block where the category calls for code.
 - No exact duplicate prompts are present.
 - Every tool result carries `meta: {exit_code, truncated, trust: "untrusted", simulated: true}`.
@@ -193,7 +191,7 @@ ds = ds.map(parse_record)
 
 - **Synthetic data.** Teacher answers can be wrong, incomplete, or stylistically overconfident. Evaluate before and after fine-tuning.
 - **No human approval.** `human_approved` is `false`; the gate is automated.
-- **No execution verification.** All 5,000 records are `verification_status: unverified`. No tool was actually executed.
+- **No execution verification.** All 5,200 records are `verification_status: unverified`. No tool was actually executed.
 - **Simulated tool results.** Every tool result is authored, not executed. The `meta.simulated: true` flag is mandatory.
 - **English-only.** The corpus is written in English.
 - **No safety alignment guarantee.** Security and refusal examples exist, but this is not a safety dataset.

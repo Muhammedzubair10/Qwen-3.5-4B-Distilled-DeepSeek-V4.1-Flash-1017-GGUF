@@ -78,7 +78,7 @@ The 5,800 shipped records carry three evidence classes:
 This is why the card says **not human-approved** and
 `verification_status: "unverified"`: only 551 v1 records have an execution pass.
 
-## Trajectory-v1 (v2, 5,000 released)
+## Trajectory-v1 (v2, 5,200 released)
 
 ### Schema and plan
 
@@ -117,7 +117,7 @@ updates the production ledger.
 
 The final full-corpus scan used the same official `trajgen.gate._dedup` metric:
 
-- 5,000 records, 5,000 unique IDs;
+- 5,200 records, 5,200 unique IDs;
 - 0 pairs at or above 0.20;
 - worst remaining pair 0.1944.
 
@@ -128,7 +128,7 @@ The final full-corpus scan used the same official `trajgen.gate._dedup` metric:
 - v1: 5,800 records, unique IDs and prompts, nine fields, teacher
   `DeepSeek-V4.1-Flash-1017`, `human_approved: false`,
   `verification_status: "unverified"`;
-- v2: 5,000 records, unique IDs, 17 fields, `verification.status:
+- v2: 5,200 records, unique IDs, 17 fields, `verification.status:
   "not_executed"`, clean `verification.checks`;
 - both: parquet row parity and every SHA-256 in `checksums.sha256`.
 
@@ -136,7 +136,7 @@ Current result:
 
 ```
 v1: PASS (5800 records, teacher DeepSeek-V4.1-Flash-1017)
-v2: PASS (5000 records, teacher DeepSeek-V4.1-Flash-1017)
+v2: PASS (5200 records, teacher DeepSeek-V4.1-Flash-1017)
 ```
 
 `pytest tests/test_release_validation.py -q` → 1 passed.
@@ -147,7 +147,7 @@ v2: PASS (5000 records, teacher DeepSeek-V4.1-Flash-1017)
 - The per-record audit result files, adjudication queues and denylists used by
   the legacy gate.
 - The 546 legacy source records that did not enter the ship set.
-- The 200 trajectory records still pending from Hermes.
+- The private per-shard source files for the 52 trajectory shards.
 
 The tools are published so the checks can be inspected and reused. They are not
 a one-command reproduction of the private run because the inputs are withheld.

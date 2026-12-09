@@ -24,7 +24,7 @@ v2 = load_dataset(
     "Muhammedzubair10/DeepSeek-V4.1-Flash-1017-v2-5200ex",
     split="train",
 )
-print(len(v1), len(v2))  # 5800 5000
+print(len(v1), len(v2))  # 5800 5200
 ```
 
 v1 already has a `messages` column. v2 stores complex fields as JSON strings in

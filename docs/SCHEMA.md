@@ -29,7 +29,7 @@ One JSON object per line in `train.jsonl`.
 
 | Field | Type | Notes |
 |---|---|---|
-| `id` | string | `TRJ-0001`–`TRJ-5000` released |
+| `id` | string | `TRJ-0001`–`TRJ-5200` |
 | `schema_version` | string | `trajectory-v1` |
 | `record_type` | string | `trajectory` |
 | `task_category` | string | 12 behavior categories |
