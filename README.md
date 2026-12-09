@@ -27,6 +27,8 @@ format/provenance-gated and **not** human-approved; read its card before
 training. v2 is a separate schema and a separate Hugging Face dataset repo.
 See [`datasets/README.md`](./datasets/README.md).
 
+Hugging Face: [v1](https://huggingface.co/datasets/Muhammedzubair10/Qwen-3.5-4B-Distilled-DeepSeek-V4.1-Flash-1017-GGUF-v1) · [v2](https://huggingface.co/datasets/Muhammedzubair10/Qwen-3.5-4B-Distilled-DeepSeek-V4.1-Flash-1017-GGUF-v2)
+
 ## Training
 
 - Platform: **Google Colab + [Unsloth](https://github.com/unslothai/unsloth)**
