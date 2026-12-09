@@ -1,0 +1,47 @@
+{
+  "schema_version": "corpus-v1",
+  "generated_at": "2026-12-09T12:26:57+00:00",
+  "total": 5800,
+  "unique_ids": 5800,
+  "unique_prompts": 5800,
+  "by_category": {
+    "agent-tooling-coding": 246,
+    "agentic-orchestration": 10,
+    "algorithmic-reasoning": 549,
+    "architecture-design": 472,
+    "code-explanation": 334,
+    "debugging": 476,
+    "error-diagnosis": 351,
+    "instruction-following": 10,
+    "math": 488,
+    "metacognitive-control": 10,
+    "python-coding": 756,
+    "refactoring": 306,
+    "repo-reasoning": 299,
+    "security-reasoning": 470,
+    "software-engineering": 642,
+    "terminal-operations": 10,
+    "testing-qa": 365,
+    "verification-critique": 6
+  },
+  "by_difficulty": {
+    "easy": 124,
+    "expert": 2891,
+    "hard": 2503,
+    "medium": 282
+  },
+  "by_evidence": {
+    "executed_pass": 551,
+    "explanation_only": 258,
+    "format_only": 4991
+  },
+  "response_chars_total": 37776754,
+  "response_chars_avg": 6513.2,
+  "response_chars_min": 1011,
+  "response_chars_max": 28940,
+  "teacher_model": "DeepSeek-V4.1-Flash",
+  "source_type": "workbuddy_deepseek",
+  "human_approved": false,
+  "verification_status": "unverified",
+  "note": "Format/provenance-gated corpus. Not human-approved; verification_status is unverified for every record."
+}

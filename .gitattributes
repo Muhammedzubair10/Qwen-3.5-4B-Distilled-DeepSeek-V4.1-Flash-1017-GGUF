@@ -1,0 +1,4 @@
+# Released corpus files are byte-exact: do not convert line endings.
+datasets/v1/train.jsonl -text
+datasets/v1/checksums.sha256 -text
+datasets/v1/train.parquet binary

@@ -1,4 +1,4 @@
-# Qwen-3.5-4B-Distilled-DeepSeek-V4.1-Flash-GGUF
+# Qwen-3.5-4B-Distilled-DeepSeek-V4.1-Flash-1017-GGUF
 
 **Qwen3.5-4B Coding + Reasoning**
 
@@ -15,6 +15,18 @@ A research project focused on fine-tuning **Qwen3.5-4B** for coding, software-en
 | **Teacher** | DeepSeek-V4.1-Flash |
 | **Student** | Qwen3.5-4B |
 
+## Released datasets
+
+| Version | Corpus | Records | Status |
+|---|---|---:|---|
+| **v1** | Legacy one-shot SFT | **5,800** | Released — [`datasets/v1/`](./datasets/v1/) |
+| **v2** | Multi-turn tool trajectories (`trajectory-v1`) | **5,200** target | In progress — 5,000 gated, 200 pending |
+
+Each version has its own dataset card, statistics and checksums. v1 is
+format/provenance-gated and **not** human-approved; read its card before
+training. v2 is a separate schema and a separate Hugging Face dataset repo.
+See [`datasets/README.md`](./datasets/README.md).
+
 ## Training
 
 - Platform: **Google Colab + [Unsloth](https://github.com/unslothai/unsloth)**
@@ -23,11 +35,12 @@ A research project focused on fine-tuning **Qwen3.5-4B** for coding, software-en
 
 - **GGUF Q4_K_M** quantization, for local inference on an **8 GB RAM laptop without a GPU**.
 
-## Dataset (Phase 2)
+## Human-supervised pipeline (separate from released v1/v2)
 
-Human-supervised SFT pipeline with a versioned JSONL schema, deterministic
-validation, duplicate detection, and reproducible splits. Teacher examples are
-ingested only after explicit human approval
+This is the future human-approval pipeline, not the source of the released
+corpora. Human-supervised SFT pipeline with a versioned JSONL schema,
+deterministic validation, duplicate detection, and reproducible splits. Teacher
+examples are ingested only after explicit human approval
 (`scripts/ingest_approved.py` — see
 [`docs/teacher-data-workflow.md`](./docs/teacher-data-workflow.md)). See
 [`dataset/README.md`](./dataset/README.md) and

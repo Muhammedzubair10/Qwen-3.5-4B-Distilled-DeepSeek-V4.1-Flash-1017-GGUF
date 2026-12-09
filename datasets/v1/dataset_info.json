@@ -1,0 +1,10 @@
+{
+  "qwen35_v1": {
+    "file_name": "train.jsonl",
+    "formatting": "alpaca",
+    "columns": {
+      "prompt": "user_prompt",
+      "response": "assistant_response"
+    }
+  }
+}
