@@ -1,6 +1,6 @@
 {
   "schema_version": "trajectory-v1",
-  "generated_at": "2026-12-09T17:54:24+00:00",
+  "generated_at": "2026-12-09T19:23:38+00:00",
   "total": 5000,
   "unique_ids": 5000,
   "unique_prompts": 5000,
@@ -33,7 +33,7 @@
     "unverified": 5000
   },
   "teacher_model": "DeepSeek-V4.1-Flash-1017",
-  "source_type": "workbuddy_deepseek",
+  "source_type": "Tokenrouter",
   "human_approved": false,
   "verification_status": "unverified",
   "note": "Format/provenance-gated, simulated-tool corpus. Every record is unverified and not executed."

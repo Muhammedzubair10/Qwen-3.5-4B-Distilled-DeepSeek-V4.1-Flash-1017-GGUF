@@ -79,7 +79,7 @@ ALLOWED_DIFFICULTIES = {"easy", "medium", "hard", "expert"}
 # Which provider path produced a batch. Batches 01-05 were generated through
 # WorkBuddy; batch 06 through the connected Cline/DeepSeek path. The teacher
 # model is DeepSeek-V4.1-Flash-1017 either way, so only the source_type differs.
-DEFAULT_SOURCE_TYPE = "workbuddy_deepseek"
+DEFAULT_SOURCE_TYPE = "Tokenrouter"
 
 # The teacher model was DeepSeek-V4.1-Flash-1017 for batches 01-15. Batch 16 is
 # generated through the local ZCode GLM path, so both the teacher_model and
@@ -540,7 +540,7 @@ BATCHES: dict[str, dict] = {
         # corpus nine-field schema governs, as in every prior batch.
         "total": 100,
         "teacher_model": "glm-5.3",
-        "source_type": "workbuddy_deepseek",
+        "source_type": "Tokenrouter",
         "categories": {
             "python-coding": 8,
             "debugging": 7,
@@ -573,7 +573,7 @@ BATCHES: dict[str, dict] = {
         # 1,300-example audit.
         "total": 100,
         "teacher_model": "DeepSeek-V4.1-Flash-1017",
-        "source_type": "workbuddy_deepseek",
+        "source_type": "Tokenrouter",
         "categories": {
             "python-coding": 14,
             "debugging": 11,
@@ -597,7 +597,7 @@ BATCHES: dict[str, dict] = {
         # which go to hard rather than to expert so the tail stays honest.
         "total": 100,
         "teacher_model": "DeepSeek-V4.1-Flash-1017",
-        "source_type": "workbuddy_deepseek",
+        "source_type": "Tokenrouter",
         "categories": {
             "software-engineering": 20,
             "security-reasoning": 18,
@@ -619,7 +619,7 @@ BATCHES: dict[str, dict] = {
         # and 21 cannot be attributed to a change in the mix.
         "total": 100,
         "teacher_model": "DeepSeek-V4.1-Flash-1017",
-        "source_type": "workbuddy_deepseek",
+        "source_type": "Tokenrouter",
         "categories": {
             "software-engineering": 20,
             "security-reasoning": 18,
@@ -642,7 +642,7 @@ BATCHES: dict[str, dict] = {
         # direction. Category mix sums to 100.
         "total": 100,
         "teacher_model": "glm-5.3",
-        "source_type": "workbuddy_deepseek",
+        "source_type": "Tokenrouter",
         "categories": {
             "math": 15,
             "algorithmic-reasoning": 15,
@@ -668,7 +668,7 @@ BATCHES: dict[str, dict] = {
         # was authored on a different path with a 13-category, 2/3/40/55 mix.
         "total": 100,
         "teacher_model": "DeepSeek-V4.1-Flash-1017",
-        "source_type": "workbuddy_deepseek",
+        "source_type": "Tokenrouter",
         "categories": {
             "software-engineering": 20,
             "security-reasoning": 18,
@@ -690,7 +690,7 @@ BATCHES: dict[str, dict] = {
         # directly comparable. Batch 22 remains the outlier.
         "total": 100,
         "teacher_model": "DeepSeek-V4.1-Flash-1017",
-        "source_type": "workbuddy_deepseek",
+        "source_type": "Tokenrouter",
         "categories": {
             "software-engineering": 20,
             "security-reasoning": 18,
@@ -712,7 +712,7 @@ BATCHES: dict[str, dict] = {
         # comparable. Batch 22 remains the outlier.
         "total": 100,
         "teacher_model": "DeepSeek-V4.1-Flash-1017",
-        "source_type": "workbuddy_deepseek",
+        "source_type": "Tokenrouter",
         "categories": {
             "software-engineering": 20,
             "security-reasoning": 18,
@@ -734,7 +734,7 @@ BATCHES: dict[str, dict] = {
         # Batch 22 remains the outlier.
         "total": 100,
         "teacher_model": "DeepSeek-V4.1-Flash-1017",
-        "source_type": "workbuddy_deepseek",
+        "source_type": "Tokenrouter",
         "categories": {
             "software-engineering": 20,
             "security-reasoning": 18,
@@ -756,7 +756,7 @@ BATCHES: dict[str, dict] = {
         # Batch 22 remains the outlier.
         "total": 100,
         "teacher_model": "DeepSeek-V4.1-Flash-1017",
-        "source_type": "workbuddy_deepseek",
+        "source_type": "Tokenrouter",
         "categories": {
             "software-engineering": 20,
             "security-reasoning": 18,
@@ -777,7 +777,7 @@ BATCHES: dict[str, dict] = {
         # Batch 22 remains the outlier.
         "total": 100,
         "teacher_model": "DeepSeek-V4.1-Flash-1017",
-        "source_type": "workbuddy_deepseek",
+        "source_type": "Tokenrouter",
         "categories": {
             "software-engineering": 20,
             "security-reasoning": 18,
@@ -800,7 +800,7 @@ BATCHES: dict[str, dict] = {
         # entry starts the ZCode continuation at 29.
         "total": 100,
         "teacher_model": "DeepSeek-V4.1-Flash-1017",
-        "source_type": "workbuddy_deepseek",
+        "source_type": "Tokenrouter",
         "categories": {
             "python-coding": 15,
             "math": 8,
@@ -824,7 +824,7 @@ BATCHES: dict[str, dict] = {
         # Kept identical so a quality difference cannot be read as a mix change.
         "total": 100,
         "teacher_model": "DeepSeek-V4.1-Flash-1017",
-        "source_type": "workbuddy_deepseek",
+        "source_type": "Tokenrouter",
         "categories": {
             "python-coding": 15,
             "math": 8,
@@ -846,7 +846,7 @@ BATCHES: dict[str, dict] = {
         # Batch 31: same refreshed 13-category quota as 29 and 30, WorkBuddy side.
         "total": 100,
         "teacher_model": "DeepSeek-V4.1-Flash-1017",
-        "source_type": "workbuddy_deepseek",
+        "source_type": "Tokenrouter",
         "categories": {
             "python-coding": 15,
             "math": 8,
@@ -868,7 +868,7 @@ BATCHES: dict[str, dict] = {
         # Batch 32: same refreshed 13-category quota as 29-31, WorkBuddy side.
         "total": 100,
         "teacher_model": "DeepSeek-V4.1-Flash-1017",
-        "source_type": "workbuddy_deepseek",
+        "source_type": "Tokenrouter",
         "categories": {
             "python-coding": 15,
             "math": 8,
@@ -890,7 +890,7 @@ BATCHES: dict[str, dict] = {
         # Batch 33: same refreshed 13-category quota as 29-32, WorkBuddy side.
         "total": 100,
         "teacher_model": "DeepSeek-V4.1-Flash-1017",
-        "source_type": "workbuddy_deepseek",
+        "source_type": "Tokenrouter",
         "categories": {
             "python-coding": 15,
             "math": 8,
@@ -912,7 +912,7 @@ BATCHES: dict[str, dict] = {
         # Batch 34: same refreshed 13-category quota as 29-33, WorkBuddy side.
         "total": 100,
         "teacher_model": "DeepSeek-V4.1-Flash-1017",
-        "source_type": "workbuddy_deepseek",
+        "source_type": "Tokenrouter",
         "categories": {
             "python-coding": 15,
             "math": 8,
@@ -934,7 +934,7 @@ BATCHES: dict[str, dict] = {
         # Batch 35: same refreshed 13-category quota as 29-34, ZCode side.
         "total": 100,
         "teacher_model": "DeepSeek-V4.1-Flash-1017",
-        "source_type": "workbuddy_deepseek",
+        "source_type": "Tokenrouter",
         "categories": {
             "python-coding": 15,
             "math": 8,
@@ -956,7 +956,7 @@ BATCHES: dict[str, dict] = {
         # Batch 36: same refreshed 13-category quota as 29-35, WorkBuddy side.
         "total": 100,
         "teacher_model": "DeepSeek-V4.1-Flash-1017",
-        "source_type": "workbuddy_deepseek",
+        "source_type": "Tokenrouter",
         "categories": {
             "python-coding": 15,
             "math": 8,
@@ -978,7 +978,7 @@ BATCHES: dict[str, dict] = {
         # Batch 37: same refreshed 13-category quota as 29-36, WorkBuddy side.
         "total": 100,
         "teacher_model": "DeepSeek-V4.1-Flash-1017",
-        "source_type": "workbuddy_deepseek",
+        "source_type": "Tokenrouter",
         "categories": {
             "python-coding": 15,
             "math": 8,
@@ -1000,7 +1000,7 @@ BATCHES: dict[str, dict] = {
         # Batch 38: same refreshed 13-category quota as 29-37, ZCode side.
         "total": 100,
         "teacher_model": "DeepSeek-V4.1-Flash-1017",
-        "source_type": "workbuddy_deepseek",
+        "source_type": "Tokenrouter",
         "categories": {
             "python-coding": 15,
             "math": 8,
@@ -1022,7 +1022,7 @@ BATCHES: dict[str, dict] = {
         # Batch 39: same refreshed 13-category quota as 29-38, WorkBuddy side.
         "total": 100,
         "teacher_model": "DeepSeek-V4.1-Flash-1017",
-        "source_type": "workbuddy_deepseek",
+        "source_type": "Tokenrouter",
         "categories": {
             "python-coding": 15,
             "math": 8,
@@ -1044,7 +1044,7 @@ BATCHES: dict[str, dict] = {
         # Batch 40: same refreshed 13-category quota as 29-39, WorkBuddy side.
         "total": 100,
         "teacher_model": "DeepSeek-V4.1-Flash-1017",
-        "source_type": "workbuddy_deepseek",
+        "source_type": "Tokenrouter",
         "categories": {
             "python-coding": 15,
             "math": 8,
@@ -1065,7 +1065,7 @@ BATCHES: dict[str, dict] = {
         # Batch 41: same refreshed 13-category quota as 29-40, ZCode side.
         "total": 100,
         "teacher_model": "DeepSeek-V4.1-Flash-1017",
-        "source_type": "workbuddy_deepseek",
+        "source_type": "Tokenrouter",
         "categories": {
             "python-coding": 15,
             "math": 8,
@@ -1094,7 +1094,7 @@ BATCHES: dict[str, dict] = {
 QUOTA_41_PLUS = {
     "total": 100,
     "teacher_model": "DeepSeek-V4.1-Flash-1017",
-    "source_type": "workbuddy_deepseek",
+    "source_type": "Tokenrouter",
     "categories": {
         "python-coding": 15,
         "math": 8,
@@ -1154,7 +1154,7 @@ BATCHES["64"] = {
 BATCHES["65"] = {
     "total": 46,
     "teacher_model": "DeepSeek-V4.1-Flash-1017",
-    "source_type": "workbuddy_deepseek",
+    "source_type": "Tokenrouter",
     "categories": {
         "metacognitive-control": 10,
         "instruction-following": 10,

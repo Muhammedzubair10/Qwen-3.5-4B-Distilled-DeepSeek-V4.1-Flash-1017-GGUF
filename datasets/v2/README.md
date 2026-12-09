@@ -34,7 +34,7 @@ it.
 | IDs | `TRJ-0001`–`TRJ-5000` in this release |
 | Schema | `trajectory-v1` — multi-turn, tool-using |
 | Teacher | `DeepSeek-V4.1-Flash-1017` |
-| Source | `workbuddy_deepseek` |
+| Source | `Tokenrouter` |
 | `human_approved` | `false` for every record |
 | `verification_status` | `unverified` for every record |
 | `verification` | `{"status": "not_executed", "checks": []}` for every record |
@@ -74,7 +74,7 @@ Every record is one JSONL line with exactly these fields:
 | `task_category` | string | One of the 12 categories below |
 | `difficulty` | string | `easy`, `medium`, `hard`, `expert` |
 | `record_shape` | string | `tool_trajectory`, `multi_turn`, `single_turn`, `verification` |
-| `source_type` | string | `workbuddy_deepseek` |
+| `source_type` | string | `Tokenrouter` |
 | `teacher_model` | string | `DeepSeek-V4.1-Flash-1017` |
 | `human_approved` | bool | Always `false` |
 | `verification_status` | string | Always `unverified` |

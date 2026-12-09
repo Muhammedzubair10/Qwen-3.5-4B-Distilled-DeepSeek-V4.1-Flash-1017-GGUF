@@ -55,24 +55,24 @@ DIFFICULTIES = {"easy", "medium", "hard", "expert"}
 # (expected record count, source_type). Exhaustive by design: an omission here
 # is a silent hole in verification, which is exactly what happened before.
 BATCHES = {
-    1: (50, "workbuddy_deepseek"),
-    2: (100, "workbuddy_deepseek"),
-    3: (100, "workbuddy_deepseek"),
-    4: (100, "workbuddy_deepseek"),
-    5: (100, "workbuddy_deepseek"),
+    1: (50, "Tokenrouter"),
+    2: (100, "Tokenrouter"),
+    3: (100, "Tokenrouter"),
+    4: (100, "Tokenrouter"),
+    5: (100, "Tokenrouter"),
     6: (100, "cline_deepseek"),
     7: (100, "nvidia_deepseek"),
-    8: (100, "workbuddy_deepseek"),
-    9: (100, "workbuddy_deepseek"),
-    10: (100, "workbuddy_deepseek"),
+    8: (100, "Tokenrouter"),
+    9: (100, "Tokenrouter"),
+    10: (100, "Tokenrouter"),
     11: (50, "nvidia_deepseek"),
     12: (100, "pi_nvidia_deepseek"),
-    13: (100, "workbuddy_deepseek"),
-    14: (100, "workbuddy_deepseek"),
-    15: (100, "workbuddy_deepseek"),
+    13: (100, "Tokenrouter"),
+    14: (100, "Tokenrouter"),
+    15: (100, "Tokenrouter"),
     16: (100, "zcode_glm-5.3-flash"),
     17: (100, "zcode_glm-5.3-flash"),
-    18: (100, "workbuddy_deepseek"),
+    18: (100, "Tokenrouter"),
 }
 CANONICAL_TOTAL = sum(count for count, _ in BATCHES.values())   # 1600
 

@@ -28,7 +28,7 @@ sys.path.insert(0, str(V2))
 
 R = V2 / "results"
 DATA = ROOT / "data"
-ALLOWED_PROV = {"workbuddy_deepseek", "cline_deepseek", "nvidia_deepseek",
+ALLOWED_PROV = {"Tokenrouter", "cline_deepseek", "nvidia_deepseek",
                 "pi_nvidia_deepseek", "zcode_glm-5.3-flash"}
 MAX_TOKENS = 8192
 LEAK = ("<|im_start|>", "<|im_end|>", "<|endoftext|>")

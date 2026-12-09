@@ -17,6 +17,7 @@ import sys
 import pyarrow.parquet as pq
 
 TEACHER = "DeepSeek-V4.1-Flash-1017"
+SOURCE = "Tokenrouter"
 V1_FIELDS = {
     "id", "schema_version", "user_prompt", "assistant_response", "teacher_model",
     "source_type", "task_category", "difficulty", "human_approved",
@@ -73,6 +74,9 @@ def validate(root: pathlib.Path, version: str, fields: set[str],
         if r.get("teacher_model") != TEACHER:
             errors.append(f"{version}: {r.get('id')} teacher_model "
                           f"{r.get('teacher_model')!r}")
+        if r.get("source_type") != SOURCE:
+            errors.append(f"{version}: {r.get('id')} source_type "
+                          f"{r.get('source_type')!r}")
         if r.get("human_approved") is not False:
             errors.append(f"{version}: {r.get('id')} human_approved true")
         if r.get("verification_status") != "unverified":

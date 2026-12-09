@@ -11,7 +11,7 @@ One JSON object per line in `train.jsonl`.
 | `user_prompt` | string | single user request |
 | `assistant_response` | string | teacher answer; code fences where relevant |
 | `teacher_model` | string | `DeepSeek-V4.1-Flash-1017` |
-| `source_type` | string | `workbuddy_deepseek` |
+| `source_type` | string | `Tokenrouter` |
 | `task_category` | string | 18 categories |
 | `difficulty` | string | `easy`, `medium`, `hard`, `expert` |
 | `human_approved` | bool | `false` in this release |
@@ -35,7 +35,7 @@ One JSON object per line in `train.jsonl`.
 | `task_category` | string | 12 behavior categories |
 | `difficulty` | string | `easy`, `medium`, `hard`, `expert` |
 | `record_shape` | string | `tool_trajectory`, `multi_turn`, `single_turn`, `verification` |
-| `source_type` | string | `workbuddy_deepseek` |
+| `source_type` | string | `Tokenrouter` |
 | `teacher_model` | string | `DeepSeek-V4.1-Flash-1017` |
 | `human_approved` | bool | `false` |
 | `verification_status` | string | `unverified` |

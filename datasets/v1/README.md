@@ -34,7 +34,7 @@ separate release (`v2`) and is not mixed into this dataset.
 | Records | 5,800 |
 | Schema | one user prompt → one assistant response |
 | Teacher | `DeepSeek-V4.1-Flash-1017` |
-| Source | `workbuddy_deepseek` |
+| Source | `Tokenrouter` |
 | `human_approved` | `false` for every record |
 | `verification_status` | `unverified` for every record |
 | Gate evidence | 4,991 `format_only`, 551 `executed_pass`, 258 `explanation_only` |
@@ -65,7 +65,7 @@ as “human-verified.”
 | `user_prompt` | string | The single user request |
 | `assistant_response` | string | The teacher answer, including code fences where relevant |
 | `teacher_model` | string | `DeepSeek-V4.1-Flash-1017` |
-| `source_type` | string | `workbuddy_deepseek` |
+| `source_type` | string | `Tokenrouter` |
 | `task_category` | string | One of the categories below |
 | `difficulty` | string | `easy`, `medium`, `hard`, `expert` |
 | `human_approved` | bool | Always `false` in this release |

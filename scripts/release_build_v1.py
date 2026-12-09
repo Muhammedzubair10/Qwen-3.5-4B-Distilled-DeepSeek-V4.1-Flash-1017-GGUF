@@ -19,6 +19,7 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 
 TEACHER = "DeepSeek-V4.1-Flash-1017"
+SOURCE = "Tokenrouter"
 
 
 def sha256(path: pathlib.Path) -> str:
@@ -61,7 +62,7 @@ def main() -> int:
             "user_prompt": rec["user_prompt"],
             "assistant_response": rec["assistant_response"],
             "teacher_model": TEACHER,
-            "source_type": rec["source_type"],
+            "source_type": SOURCE,
             "task_category": rec["task_category"],
             "difficulty": rec["difficulty"],
             "human_approved": False,
@@ -132,7 +133,7 @@ def main() -> int:
         "response_chars_min": min(lengths),
         "response_chars_max": max(lengths),
         "teacher_model": TEACHER,
-        "source_type": "workbuddy_deepseek",
+        "source_type": "Tokenrouter",
         "human_approved": False,
         "verification_status": "unverified",
         "note": ("Format/provenance-gated corpus. Not human-approved; "

@@ -19,6 +19,7 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 
 TEACHER = "DeepSeek-V4.1-Flash-1017"
+SOURCE = "Tokenrouter"
 COMPLEX = ("tags", "environment", "tools", "constraints", "messages", "outcome",
            "verification")
 
@@ -55,6 +56,7 @@ def main() -> int:
 
     for r in records:
         r["teacher_model"] = TEACHER
+        r["source_type"] = SOURCE
 
     jsonl_records = []
     parquet_records = []
@@ -87,7 +89,7 @@ def main() -> int:
         "by_verification": dict(sorted(collections.Counter(
             r["verification_status"] for r in records).items())),
         "teacher_model": TEACHER,
-        "source_type": "workbuddy_deepseek",
+        "source_type": "Tokenrouter",
         "human_approved": False,
         "verification_status": "unverified",
         "note": ("Format/provenance-gated, simulated-tool corpus. Every record "
