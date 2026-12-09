@@ -20,7 +20,7 @@ tags:
 # Qwen 3.5 4B Distilled — SFT Corpus v1
 
 A 5,800-record, one-shot supervised fine-tuning corpus for distilling
-**DeepSeek-V4.1-Flash** into **Qwen 3.5 4B**. It covers coding, software
+**DeepSeek-V4.1-Flash-1017** into **Qwen 3.5 4B**. It covers coding, software
 engineering, debugging, algorithms, math, architecture, security, repository
 reasoning, and a small behavior pilot.
 
@@ -33,7 +33,7 @@ separate release (`v2`) and is not mixed into this dataset.
 |---|---|
 | Records | 5,800 |
 | Schema | one user prompt → one assistant response |
-| Teacher | `DeepSeek-V4.1-Flash` |
+| Teacher | `DeepSeek-V4.1-Flash-1017` |
 | Source | `workbuddy_deepseek` |
 | `human_approved` | `false` for every record |
 | `verification_status` | `unverified` for every record |
@@ -64,7 +64,7 @@ as “human-verified.”
 | `schema_version` | string | `corpus-v1` |
 | `user_prompt` | string | The single user request |
 | `assistant_response` | string | The teacher answer, including code fences where relevant |
-| `teacher_model` | string | `DeepSeek-V4.1-Flash` |
+| `teacher_model` | string | `DeepSeek-V4.1-Flash-1017` |
 | `source_type` | string | `workbuddy_deepseek` |
 | `task_category` | string | One of the categories below |
 | `difficulty` | string | `easy`, `medium`, `hard`, `expert` |

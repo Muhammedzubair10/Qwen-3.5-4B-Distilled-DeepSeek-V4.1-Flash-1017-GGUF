@@ -1,6 +1,6 @@
 {
   "schema_version": "corpus-v1",
-  "generated_at": "2026-12-09T12:26:57+00:00",
+  "generated_at": "2026-12-09T17:56:05+00:00",
   "total": 5800,
   "unique_ids": 5800,
   "unique_prompts": 5800,
@@ -39,7 +39,7 @@
   "response_chars_avg": 6513.2,
   "response_chars_min": 1011,
   "response_chars_max": 28940,
-  "teacher_model": "DeepSeek-V4.1-Flash",
+  "teacher_model": "DeepSeek-V4.1-Flash-1017",
   "source_type": "workbuddy_deepseek",
   "human_approved": false,
   "verification_status": "unverified",

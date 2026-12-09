@@ -19,7 +19,7 @@ tags:
 # Qwen 3.5 4B Distilled — Trajectory v1 Corpus v2
 
 A 5,000-record multi-turn, tool-using training corpus for distilling
-**DeepSeek-V4.1-Flash** into **Qwen 3.5 4B**. The v2 target is 5,200 records;
+**DeepSeek-V4.1-Flash-1017** into **Qwen 3.5 4B**. The v2 target is 5,200 records;
 the final 200 are in progress by Hermes and will be published as a v2 update.
 This is the `trajectory-v1` schema: multi-turn conversations with typed tool
 calls, paired tool results, outcomes, and verification blocks. It is a separate
@@ -33,7 +33,7 @@ it.
 | Records | 5,000 published (5,200 target; final 200 in progress by Hermes) |
 | IDs | `TRJ-0001`–`TRJ-5000` in this release |
 | Schema | `trajectory-v1` — multi-turn, tool-using |
-| Teacher | `DeepSeek-V4.1-Flash` |
+| Teacher | `DeepSeek-V4.1-Flash-1017` |
 | Source | `workbuddy_deepseek` |
 | `human_approved` | `false` for every record |
 | `verification_status` | `unverified` for every record |
@@ -75,7 +75,7 @@ Every record is one JSONL line with exactly these fields:
 | `difficulty` | string | `easy`, `medium`, `hard`, `expert` |
 | `record_shape` | string | `tool_trajectory`, `multi_turn`, `single_turn`, `verification` |
 | `source_type` | string | `workbuddy_deepseek` |
-| `teacher_model` | string | `DeepSeek-V4.1-Flash` |
+| `teacher_model` | string | `DeepSeek-V4.1-Flash-1017` |
 | `human_approved` | bool | Always `false` |
 | `verification_status` | string | Always `unverified` |
 | `verification` | object | `{"status": "not_executed", "checks": []}` |

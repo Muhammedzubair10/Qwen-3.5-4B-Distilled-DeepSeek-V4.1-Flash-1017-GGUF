@@ -20,7 +20,7 @@ deterministically.
 
 | Role | System | Responsibility | Hard boundary |
 |---|---|---|---|
-| **Teacher** | DeepSeek-V4.1-Flash (via WorkBuddy) | Drafts answers to human-chosen problems | Drafts are never trusted; never auto-collected |
+| **Teacher** | DeepSeek-V4.1-Flash-1017 (via WorkBuddy) | Drafts answers to human-chosen problems | Drafts are never trusted; never auto-collected |
 | **Human reviewer** | The project owner | Selects problems, refines/corrects drafts, approves or rejects examples | The only path by which an example becomes `approved` |
 | **Engineering agent** | This repository's tooling | Schema, validation, dedup, splits, stats, docs | MUST NOT generate teacher examples, call WorkBuddy/DeepSeek, or fabricate records |
 | **Architecture reviewer** | External LLM (methodology/review) | Reviews pipeline design & sample quality signals | Advisory only |
@@ -31,7 +31,7 @@ Nothing in `scripts/` contacts a network or a model. The teacher is driven
 ## 3. Human approval workflow
 
 ```
-WorkBuddy session (human + DeepSeek-V4.1-Flash)
+WorkBuddy session (human + DeepSeek-V4.1-Flash-1017)
         │  human copies refined Q/A into dataset/raw/<batch>.jsonl
         ▼
    [raw]  ── human review ──►  approved            (enter dataset/approved/)

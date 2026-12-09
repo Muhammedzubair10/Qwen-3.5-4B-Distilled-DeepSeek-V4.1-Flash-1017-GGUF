@@ -12,7 +12,7 @@ A research project focused on fine-tuning **Qwen3.5-4B** for coding, software-en
 
 | Role | Model |
 |---|---|
-| **Teacher** | DeepSeek-V4.1-Flash |
+| **Teacher** | DeepSeek-V4.1-Flash-1017 |
 | **Student** | Qwen3.5-4B |
 
 ## Released datasets
@@ -32,21 +32,22 @@ Hugging Face: [v1](https://huggingface.co/datasets/Muhammedzubair10/Qwen-3.5-4B-
 ## Training
 
 - Platform: **Google Colab + [Unsloth](https://github.com/unslothai/unsloth)**
+- Notebook: [`notebooks/02_qwen35_4b_qlora_sft.ipynb`](./notebooks/02_qwen35_4b_qlora_sft.ipynb)
+- Guide: [`docs/TRAINING.md`](./docs/TRAINING.md)
 
 ## Final deployment target
 
 - **GGUF Q4_K_M** quantization, for local inference on an **8 GB RAM laptop without a GPU**.
 
-## Human-supervised pipeline (separate from released v1/v2)
+## Documentation
 
-This is the future human-approval pipeline, not the source of the released
-corpora. Human-supervised SFT pipeline with a versioned JSONL schema,
-deterministic validation, duplicate detection, and reproducible splits. Teacher
-examples are ingested only after explicit human approval
-(`scripts/ingest_approved.py` — see
-[`docs/teacher-data-workflow.md`](./docs/teacher-data-workflow.md)). See
-[`dataset/README.md`](./dataset/README.md) and
-[`docs/dataset-design.md`](./docs/dataset-design.md).
+| Document | Contents |
+|---|---|
+| [`docs/DATASETS.md`](./docs/DATASETS.md) | v1/v2 overview, counts, links and folder layout |
+| [`docs/SCHEMA.md`](./docs/SCHEMA.md) | `corpus-v1` and `trajectory-v1` field contracts |
+| [`docs/TRAINING.md`](./docs/TRAINING.md) | dataset loading, QLoRA settings, evaluation |
+| [`docs/PROVENANCE.md`](./docs/PROVENANCE.md) | source, gate evidence, duplicates, limitations |
+| [`archive/phase2-human-pipeline/`](./archive/phase2-human-pipeline/) | old pilot design, kept for history only |
 
 ## Phase 1 result — environment validation: PASS
 

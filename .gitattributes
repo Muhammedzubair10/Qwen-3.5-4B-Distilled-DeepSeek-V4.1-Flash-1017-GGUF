@@ -2,3 +2,6 @@
 datasets/v1/train.jsonl -text
 datasets/v1/checksums.sha256 -text
 datasets/v1/train.parquet binary
+datasets/v2/train.jsonl -text
+datasets/v2/checksums.sha256 -text
+datasets/v2/train.parquet binary

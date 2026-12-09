@@ -18,6 +18,8 @@ import pathlib
 import pyarrow as pa
 import pyarrow.parquet as pq
 
+TEACHER = "DeepSeek-V4.1-Flash-1017"
+
 
 def sha256(path: pathlib.Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -58,12 +60,12 @@ def main() -> int:
             "schema_version": "corpus-v1",
             "user_prompt": rec["user_prompt"],
             "assistant_response": rec["assistant_response"],
-            "teacher_model": rec["teacher_model"],
+            "teacher_model": TEACHER,
             "source_type": rec["source_type"],
             "task_category": rec["task_category"],
             "difficulty": rec["difficulty"],
-            "human_approved": rec["human_approved"],
-            "verification_status": rec["verification_status"],
+            "human_approved": False,
+            "verification_status": "unverified",
             "tags": rec["tags"],
             "gate_evidence": row["evidence"],
             "source_batch": batch_id,
@@ -129,7 +131,7 @@ def main() -> int:
         "response_chars_avg": round(sum(lengths) / len(lengths), 1),
         "response_chars_min": min(lengths),
         "response_chars_max": max(lengths),
-        "teacher_model": "DeepSeek-V4.1-Flash",
+        "teacher_model": TEACHER,
         "source_type": "workbuddy_deepseek",
         "human_approved": False,
         "verification_status": "unverified",

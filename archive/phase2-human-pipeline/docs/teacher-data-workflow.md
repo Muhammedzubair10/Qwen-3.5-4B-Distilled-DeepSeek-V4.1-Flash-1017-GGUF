@@ -15,7 +15,7 @@ Status: **workflow tooling complete; no teacher data collected yet.**
 
 | Role | What they do | What they must NOT do |
 |---|---|---|
-| **DeepSeek-V4.1-Flash** (teacher) | Drafts answers inside WorkBuddy sessions | Nothing autonomous — it only ever responds to the human |
+| **DeepSeek-V4.1-Flash-1017** (teacher) | Drafts answers inside WorkBuddy sessions | Nothing autonomous — it only ever responds to the human |
 | **WorkBuddy** | Interface where the human converses with the teacher | — |
 | **Human (project owner)** | Chooses problems, refines teacher drafts, decides correctness, records verification, explicitly approves, prepares the ingestion JSON | Cannot bypass the approval gate (no CLI flag exists for that) |
 | **OpenCode / repo tooling** | Validates input, converts to canonical schema, enforces duplicates, writes `dataset/approved/<id>.jsonl` | Generate answers, judge correctness with an LLM, auto-approve, rewrite content, make network calls, execute teacher code |
@@ -27,7 +27,7 @@ reviewed it, recorded a verification status, and explicitly set the approval.
 ## 2. End-to-end workflow
 
 ```
-WorkBuddy / DeepSeek-V4.1-Flash
+WorkBuddy / DeepSeek-V4.1-Flash-1017
         ↓
 Human interaction and refinement (human drives; teacher drafts)
         ↓

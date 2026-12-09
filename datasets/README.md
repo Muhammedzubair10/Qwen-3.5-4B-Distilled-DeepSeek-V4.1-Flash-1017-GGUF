@@ -13,7 +13,7 @@ and checksums.
 
 Path: [`v1/`](./v1)
 
-- 5,800 one-shot records, teacher `DeepSeek-V4.1-Flash`.
+- 5,800 one-shot records, teacher `DeepSeek-V4.1-Flash-1017`.
 - 18 categories, hard/expert-heavy.
 - Format/provenance-gated; not human-approved; `verification_status` is
   `unverified`. See the v1 card for the exact evidence mix.

@@ -2,7 +2,7 @@
 
 Status: **protocol documented; collection not started.**
 This document defines the reproducible methodology the human follows to
-collect, verify, and approve DeepSeek-V4.1-Flash teacher demonstrations for
+collect, verify, and approve DeepSeek-V4.1-Flash-1017 teacher demonstrations for
 fine-tuning Qwen3.5-4B. It builds on the Phase 2 schema
 (`dataset/schemas/dataset_schema.json`), the Phase 3 ingestion workflow
 (`docs/teacher-data-workflow.md`, `scripts/ingest_approved.py`), and the
@@ -11,7 +11,7 @@ validation tooling (`scripts/validate_dataset.py`, `scripts/check_duplicates.py`
 tooling requirements**.
 
 > **Ground-truth rule:** teacher output is **not** automatically ground truth.
-> DeepSeek-V4.1-Flash drafts are raw material. The dataset consists of
+> DeepSeek-V4.1-Flash-1017 drafts are raw material. The dataset consists of
 > **human-reviewed teacher demonstrations**: a record exists only after a human
 > has reviewed, verified where practical, and explicitly approved it. OpenCode
 > (engineering agent) does not generate, judge, or approve teacher examples.
@@ -30,8 +30,8 @@ quality.
 
 | Role | Responsibility | Hard boundary |
 |---|---|---|
-| **Human + WorkBuddy** (with DeepSeek-V4.1-Flash) | Creates/selects tasks, drives the teacher, challenges weak answers, verifies, approves/rejects, ingests via the Phase 3 tool | Only the human approves; only human-supplied tasks go to the teacher |
-| **DeepSeek-V4.1-Flash** | Drafts answers when prompted by the human in WorkBuddy | Drafts are never auto-trusted, auto-collected, or auto-approved |
+| **Human + WorkBuddy** (with DeepSeek-V4.1-Flash-1017) | Creates/selects tasks, drives the teacher, challenges weak answers, verifies, approves/rejects, ingests via the Phase 3 tool | Only the human approves; only human-supplied tasks go to the teacher |
+| **DeepSeek-V4.1-Flash-1017** | Drafts answers when prompted by the human in WorkBuddy | Drafts are never auto-trusted, auto-collected, or auto-approved |
 | **OpenCode (engineering agent)** | Schema, tooling, validation, stats, docs, release | Must NOT generate teacher examples, must NOT access WorkBuddy, must NOT automate DeepSeek, must NOT create fake records |
 
 ## 3. Dataset targets
@@ -107,7 +107,7 @@ The canonical, tool-supported workflow (tooling details:
 1. **Human creates/selects a technical task** — a realistic problem matching
    the target category and difficulty, with clear requirements and (where
    relevant) concrete inputs/context.
-2. **Human gives the task to DeepSeek-V4.1-Flash in WorkBuddy.**
+2. **Human gives the task to DeepSeek-V4.1-Flash-1017 in WorkBuddy.**
 3. **Human reviews the response** — correctness, completeness, reasoning
    quality, hallucinated APIs, edge cases.
 4. **If necessary, the human challenges** errors, omissions, ambiguities, or
