@@ -20,7 +20,7 @@ A research project focused on fine-tuning **Qwen3.5-4B** for coding, software-en
 | Version | Corpus | Records | Status |
 |---|---|---:|---|
 | **v1** | Legacy one-shot SFT | **5,800** | Released — [`datasets/v1/`](./datasets/v1/) |
-| **v2** | Multi-turn tool trajectories (`trajectory-v1`) | **5,200** target | In progress — 5,000 gated, 200 pending |
+| **v2** | Multi-turn tool trajectories (`trajectory-v1`) | **5,200** target; **5,000** released | 5,000 released; final 200 in progress by Hermes — [`datasets/v2/`](./datasets/v2/) |
 
 Each version has its own dataset card, statistics and checksums. v1 is
 format/provenance-gated and **not** human-approved; read its card before
