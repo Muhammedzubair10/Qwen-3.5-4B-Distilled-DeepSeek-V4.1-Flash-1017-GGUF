@@ -1,0 +1,33 @@
+{
+  "schema_version": "trajectory-v1",
+  "generated_at": "2026-12-09T16:35:36+00:00",
+  "total": 5000,
+  "by_category": {
+    "agentic-planning-tool": 600,
+    "calibration-abstention": 250,
+    "codebase-scale": 500,
+    "data-analysis-sql": 300,
+    "evidence-based-debugging": 450,
+    "incident-reliability": 150,
+    "instruction-following": 700,
+    "metacognitive-control": 650,
+    "quantitative-reasoning": 300,
+    "security-judgment": 100,
+    "specification-ambiguity": 300,
+    "terminal-environment": 700
+  },
+  "by_difficulty": {
+    "easy": 500,
+    "expert": 1250,
+    "hard": 2000,
+    "medium": 1250
+  },
+  "by_shape": {
+    "multi_turn": 400,
+    "single_turn": 1250,
+    "tool_trajectory": 3350
+  },
+  "by_verification": {
+    "unverified": 5000
+  }
+}

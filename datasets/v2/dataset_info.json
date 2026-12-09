@@ -1,0 +1,12 @@
+{
+  "qwen35_v2": {
+    "file_name": "train.jsonl",
+    "formatting": "trajectory",
+    "columns": {
+      "id": "id",
+      "category": "task_category",
+      "difficulty": "difficulty",
+      "messages": "messages"
+    }
+  }
+}
