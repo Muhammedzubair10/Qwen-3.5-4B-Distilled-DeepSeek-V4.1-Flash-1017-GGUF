@@ -50,6 +50,8 @@ Hugging Face: [v1](https://huggingface.co/datasets/Muhammedzubair10/DeepSeek-V4.
 | [`docs/SCHEMA.md`](./docs/SCHEMA.md) | `corpus-v1` and `trajectory-v1` field contracts |
 | [`docs/TRAINING.md`](./docs/TRAINING.md) | dataset loading, QLoRA settings, evaluation |
 | [`docs/PROVENANCE.md`](./docs/PROVENANCE.md) | source, gate evidence, duplicates, limitations |
+| [`docs/VERIFICATION.md`](./docs/VERIFICATION.md) | testing, fencing, gating and dedup pipeline |
+| [`verification/`](./verification/) | executable verification tooling and mirror of the authoring checks |
 | [`archive/phase2-human-pipeline/`](./archive/phase2-human-pipeline/) | old pilot design, kept for history only |
 
 ## Phase 1 result — environment validation: PASS
