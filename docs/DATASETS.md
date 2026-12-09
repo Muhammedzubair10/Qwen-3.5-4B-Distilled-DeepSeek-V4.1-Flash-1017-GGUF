@@ -6,8 +6,8 @@ should not be mixed blindly.
 
 | Version | Directory | Hugging Face | Records | Status |
 |---|---|---|---:|---|
-| **v1** | [`datasets/v1/`](../datasets/v1) | [`...-1017-GGUF-v1`](https://huggingface.co/datasets/Muhammedzubair10/Qwen-3.5-4B-Distilled-DeepSeek-V4.1-Flash-1017-GGUF-v1) | **5,800** | Released |
-| **v2** | [`datasets/v2/`](../datasets/v2) | [`...-1017-GGUF-v2`](https://huggingface.co/datasets/Muhammedzubair10/Qwen-3.5-4B-Distilled-DeepSeek-V4.1-Flash-1017-GGUF-v2) | **5,000 released**; 5,200 target | 200 pending from Hermes |
+| **v1** | [`datasets/v1/`](../datasets/v1) | [`...-1017-GGUF-v1`](https://huggingface.co/datasets/Muhammedzubair10/DeepSeek-V4.1-Flash-1017-v1-5800ex) | **5,800** | Released |
+| **v2** | [`datasets/v2/`](../datasets/v2) | [`...-1017-GGUF-v2`](https://huggingface.co/datasets/Muhammedzubair10/DeepSeek-V4.1-Flash-1017-v2-5200ex) | **5,000 released**; 5,200 target | 200 pending from Hermes |
 
 ## v1 — legacy one-shot SFT
 

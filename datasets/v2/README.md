@@ -138,7 +138,7 @@ Complex fields (`tags`, `environment`, `tools`, `constraints`, `messages`, `outc
 ```python
 from datasets import load_dataset
 
-ds = load_dataset("Muhammedzubair10/Qwen-3.5-4B-Distilled-DeepSeek-V4.1-Flash-1017-GGUF-v2", split="train")
+ds = load_dataset("Muhammedzubair10/DeepSeek-V4.1-Flash-1017-v2-5200ex", split="train")
 print(ds[0]["task_category"], ds[0]["difficulty"])
 print(ds[0]["record_shape"])
 ```
@@ -147,7 +147,7 @@ The parquet file auto-detects as the default config. Complex fields are JSON str
 
 ```python
 import json
-ds = load_dataset("Muhammedzubair10/Qwen-3.5-4B-Distilled-DeepSeek-V4.1-Flash-1017-GGUF-v2", split="train")
+ds = load_dataset("Muhammedzubair10/DeepSeek-V4.1-Flash-1017-v2-5200ex", split="train")
 record = ds[0]
 messages = json.loads(record["messages"])
 tools = json.loads(record["tools"])
@@ -166,7 +166,7 @@ Parse the JSON fields before feeding to your trainer:
 import json
 from datasets import load_dataset
 
-ds = load_dataset("Muhammedzubair10/Qwen-3.5-4B-Distilled-DeepSeek-V4.1-Flash-1017-GGUF-v2", split="train")
+ds = load_dataset("Muhammedzubair10/DeepSeek-V4.1-Flash-1017-v2-5200ex", split="train")
 
 def parse_record(example):
     return {

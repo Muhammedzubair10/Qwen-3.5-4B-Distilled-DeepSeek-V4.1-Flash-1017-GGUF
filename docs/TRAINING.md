@@ -17,11 +17,11 @@ evaluate the adapter before deployment.
 from datasets import load_dataset
 
 v1 = load_dataset(
-    "Muhammedzubair10/Qwen-3.5-4B-Distilled-DeepSeek-V4.1-Flash-1017-GGUF-v1",
+    "Muhammedzubair10/DeepSeek-V4.1-Flash-1017-v1-5800ex",
     split="train",
 )
 v2 = load_dataset(
-    "Muhammedzubair10/Qwen-3.5-4B-Distilled-DeepSeek-V4.1-Flash-1017-GGUF-v2",
+    "Muhammedzubair10/DeepSeek-V4.1-Flash-1017-v2-5200ex",
     split="train",
 )
 print(len(v1), len(v2))  # 5800 5000

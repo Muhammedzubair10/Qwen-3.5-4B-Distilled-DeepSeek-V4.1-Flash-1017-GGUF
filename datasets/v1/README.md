@@ -121,14 +121,14 @@ The distribution is deliberately hard/expert-heavy. Average response length is
 ```python
 from datasets import load_dataset
 
-ds = load_dataset("Muhammedzubair10/<v1-dataset-repo>", split="train")
+ds = load_dataset("Muhammedzubair10/DeepSeek-V4.1-Flash-1017-v1-5800ex", split="train")
 print(ds[0]["task_category"], ds[0]["difficulty"])
 ```
 
 The parquet file auto-detects as the default config. For the chat format:
 
 ```python
-ds = load_dataset("Muhammedzubair10/<v1-dataset-repo>", split="train")
+ds = load_dataset("Muhammedzubair10/DeepSeek-V4.1-Flash-1017-v1-5800ex", split="train")
 print(ds[0]["messages"])
 ```
 
