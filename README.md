@@ -34,6 +34,9 @@ Hugging Face: [v1](https://huggingface.co/datasets/Muhammedzubair10/DeepSeek-V4.
 - Platform: **Google Colab + [Unsloth](https://github.com/unslothai/unsloth)**
 - Notebook: [`notebooks/02_qwen35_4b_qlora_sft.ipynb`](./notebooks/02_qwen35_4b_qlora_sft.ipynb)
 - Guide: [`docs/TRAINING.md`](./docs/TRAINING.md)
+- Model artifacts, when trained, will be published as
+  `Qwen-3.5-4B-Distilled-DeepSeek-V4.1-Flash-1017-GGUF-v1` and
+  `...-GGUF-v2`.
 
 ## Final deployment target
 
