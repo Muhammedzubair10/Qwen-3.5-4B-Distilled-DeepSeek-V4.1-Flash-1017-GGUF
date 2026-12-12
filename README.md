@@ -120,7 +120,7 @@ train v1+v2 before adding v3; never start at v3. Evaluate after each stage.
 
 | Document | Contents |
 |---|---|
-| [`docs/DATASETS.md`](./docs/DATASETS.md) | v1/v2 overview, counts, links and folder layout |
+| [`docs/DATASETS.md`](./docs/DATASETS.md) | v1–v4 overview, composition, links and folder layout |
 | [`docs/SCHEMA.md`](./docs/SCHEMA.md) | `corpus-v1` and `trajectory-v1` field contracts |
 | [`docs/TRAINING.md`](./docs/TRAINING.md) | dataset loading, QLoRA settings, checkpoint/resume, DPO, evaluation |
 | [`docs/PROVENANCE.md`](./docs/PROVENANCE.md) | source, gate evidence, duplicates, limitations |
