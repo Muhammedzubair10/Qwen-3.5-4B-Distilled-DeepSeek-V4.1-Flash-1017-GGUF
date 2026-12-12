@@ -33,6 +33,8 @@ audit and fixes; v4 is structural-gated only. See
 
 Hugging Face: [v1](https://huggingface.co/datasets/Muhammedzubair10/DeepSeek-V4.1-Flash-1017-v1-5800ex) · [v2](https://huggingface.co/datasets/Muhammedzubair10/DeepSeek-V4.1-Flash-1017-v2-5200ex) · [v3](https://huggingface.co/datasets/Muhammedzubair10/DeepSeek-V4.1-Flash-1017-v3-5000ex) · [v4](https://huggingface.co/datasets/Muhammedzubair10/DeepSeek-V4.1-Flash-1017-v4-3000ex)
 
+Collection: [Qwen 3.5 4B Distilled Corpora](https://huggingface.co/collections/Muhammedzubair10/qwen-35-4b-distilled-corpora-6b1d31540a6b14db7fc97455)
+
 ## Training
 
 - **4B QLoRA:** Google Colab + [Unsloth](https://github.com/unslothai/unsloth);

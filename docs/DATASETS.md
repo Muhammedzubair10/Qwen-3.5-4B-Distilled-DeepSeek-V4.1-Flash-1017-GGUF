@@ -11,6 +11,8 @@ should not be mixed blindly.
 | **v3** | [`datasets/v3/`](../datasets/v3) | [`...-v3-5000ex`](https://huggingface.co/datasets/Muhammedzubair10/DeepSeek-V4.1-Flash-1017-v3-5000ex) | **5,000** | Released |
 | **v4** | [`datasets/v4/`](../datasets/v4) | [`...-v4-3000ex`](https://huggingface.co/datasets/Muhammedzubair10/DeepSeek-V4.1-Flash-1017-v4-3000ex) | **3,000** | Released |
 
+Hugging Face collection: [https://huggingface.co/collections/Muhammedzubair10/qwen-35-4b-distilled-corpora-6b1d31540a6b14db7fc97455](https://huggingface.co/collections/Muhammedzubair10/qwen-35-4b-distilled-corpora-6b1d31540a6b14db7fc97455)
+
 ## v1 — legacy one-shot SFT
 
 - One `user_prompt` → one `assistant_response`.
