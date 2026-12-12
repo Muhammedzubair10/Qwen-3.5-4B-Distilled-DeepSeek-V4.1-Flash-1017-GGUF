@@ -19,11 +19,132 @@ tags:
 
 # Qwen 3.5 4B Distilled — Trajectory v4 Corpus
 
-A **3,000-record** multi-turn, tool-using corpus for distilling
-**DeepSeek-V4.1-Flash-1017** into **Qwen 3.5 4B**. This is the `trajectory-v1`
-schema: typed tools, paired tool calls and results, outcomes, and verification
-blocks. It is a separate corpus from v1 (legacy one-shot, 5,800 records), v2
-(trajectory, 5,200 records), and v3 (trajectory, 5,000 records).
+A **3,000-record**, multi-turn, tool-using corpus for distilling
+**DeepSeek-V4.1-Flash-1017** into **Qwen 3.5 4B**. It is the fourth stage of a
+four-stage curriculum: v1 → v2 → v3 → v4.
+
+## Composition at a glance
+
+| Metric | Value |
+|---|---:|
+| Records | **3,000** |
+| Unique user prompts | **3,000** |
+| Total visible characters | **17,011,186** |
+| Average characters per record | **5,670** |
+| Shortest record | **1,115 chars** |
+| Longest record | **20,498 chars** |
+| Qwen3.5 training tokens | **6,932,624** |
+| Average tokens per record | **2,311** |
+| p90 tokens per record | **3,574** |
+| Shortest / longest token record | **643 / 7,195** |
+| Categories | **7** |
+| Record shapes | **3** |
+
+Character counts cover visible conversation text: every message `content` plus
+the JSON of tool-call arguments. They exclude record metadata and JSON
+punctuation outside the messages. Token counts use the Qwen3.5 tokenizer and the
+Qwen3.5 chat template.
+
+### By category
+
+| Category | Records |
+|---|---:|
+| clarification-boundary | 540 |
+| self-verification | 540 |
+| requirement-change | 450 |
+| agent-delegation | 390 |
+| environment-recovery | 390 |
+| context-and-memory-management | 360 |
+| large-scale-refactor | 330 |
+
+### By difficulty
+
+| Difficulty | Records |
+|---|---:|
+| easy | 150 |
+| medium | 600 |
+| hard | 1,350 |
+| expert | 900 |
+
+### By shape
+
+| Shape | Records |
+|---|---:|
+| multi_turn | 1,290 |
+| tool_trajectory | 1,170 |
+| verification | 540 |
+
+## Why this corpus is different
+
+This is not a raw API dump. Each record was authored through a structured
+pipeline and had to survive multiple rejection gates:
+
+1. **Slot plan first.** Every record was assigned an ID, category, difficulty,
+   shard, shape and behavior target before authoring.
+2. **Agent authoring, not one-shot API generation.** WorkBuddy, ZCode,
+   KimiCode and Hermes wrote and repaired the records across separate shards.
+3. **Strict schema fence.** Every record must satisfy the 17-field
+   `trajectory-v1` contract: typed tools, paired tool calls/results, role order,
+   outcome counts, and a final answer that matches `outcome.final_answer`.
+4. **Quality and fabrication scan.** Records claiming execution in an
+   unexecuted corpus are rejected.
+5. **Shard gate and dedup.** Every 100-record shard must have the required
+   category/difficulty quotas, 0 validation errors and 0 near duplicates at the
+   0.20 eight-word-shingle threshold.
+6. **Only survivors are released.** Rejected, duplicated or superseded records
+   never enter this dataset.
+
+The result is a deliberately composed agentic curriculum, not a bulk generation
+run. Every tool result is simulated and flagged: `meta.simulated: true`,
+`meta.trust: "untrusted"`, and an integer `exit_code`.
+
+v4 has **not** received the line-by-line semantic audit that v3 received. It is
+structural-, provenance-, dedup- and fabrication-gated only.
+
+## AI agents and generation cost
+
+The project used four coding-agent tools:
+
+| Agent | Role |
+|---|---|
+| **WorkBuddy** | authoring workspace, orchestration and batch generation |
+| **ZCode** | trajectory authoring, validation, repair and release engineering |
+| **KimiCode** | assigned shard generation and repairs |
+| **Hermes** | assigned shard generation and repairs |
+
+Total Tokenrouter usage reported for the project:
+
+| Usage block | Total tokens | Input tokens | Output tokens |
+|---|---:|---:|---:|
+| 1 | 872,693,119 | 865,286,135 | 7,406,984 |
+| 2 | 913,396,631 | 909,156,332 | 4,240,299 |
+| 3 | 2,414,157,596 | 2,393,753,743 | 20,403,853 |
+| 4 | 5,823,312,764 | 5,738,942,767 | 84,369,997 |
+| 5 | 1,360,490,370 | 1,326,200,297 | 34,290,073 |
+| **Total** | **11,384,050,480** | **11,233,339,274** | **150,711,206** |
+
+That is **11.38B total tokens**, **11.23B input** and **150.7M output**
+(98.68% input, 1.32% output). This is the full project usage across authoring,
+repairs and audits; it is not v4's share alone.
+
+## Recommended training order
+
+**Train in this order: v1 → v2 → v3 → v4.**
+
+Do **not** train v3 or v4 in isolation. The corpora are one interconnected
+curriculum:
+
+- **v1** establishes one-shot coding, reasoning, diagnosis and instruction
+  following.
+- **v2** introduces multi-turn tool trajectories, tool-call/result pairing and
+  terminal, debugging and SQL workflows.
+- **v3** adds instruction hierarchy, repo-change execution, long-horizon
+  orchestration, incident command, security boundaries and data integrity.
+- **v4** adds clarification boundaries, requirement changes, self-verification,
+  delegation, environment recovery and context/memory management.
+
+A model trained only on v4 misses the foundations that v4 assumes. Evaluate
+after each stage and keep the stage adapters separate.
 
 ## Status — read this before training
 
@@ -31,18 +152,17 @@ blocks. It is a separate corpus from v1 (legacy one-shot, 5,800 records), v2
 |---|---|
 | Records | **3,000** |
 | IDs | `TRJ-11001`–`TRJ-14000` |
-| Schema | `trajectory-v1` — multi-turn, tool-using |
+| Schema | `trajectory-v1` |
 | Teacher | `DeepSeek-V4.1-Flash-1017` |
 | Source | `Tokenrouter` |
 | `human_approved` | `false` for every record |
 | `verification_status` | `unverified` for every record |
 | `verification` | `{"status": "not_executed", "checks": []}` for every record |
 
-This corpus passed the **structural, provenance, dedup, fabrication and tool
-metadata gates**, but it has **not received the same line-by-line semantic audit
-as v3**. Treat it as synthetic, unverified teacher data. Every tool result is
-simulated: `meta.simulated: true`, `meta.trust: "untrusted"`, and an integer
-`exit_code`. No tool was actually executed.
+This corpus passed the structural, provenance, dedup, fabrication and tool
+metadata gates, but it has **not** received the same line-by-line semantic audit
+as v3. Treat it as synthetic, unverified teacher data. No tool was actually
+executed; every tool result is an authored simulation.
 
 Validation reports **0 errors / 3,000 records**; the official 8-word user-prompt
 scan reports **0 near duplicates at 0.20**, worst **0.1017**
@@ -74,7 +194,7 @@ Every record is one JSONL line with the `trajectory-v1` fields:
 | `id` | string | `TRJ-11001`–`TRJ-14000` |
 | `schema_version` | string | `trajectory-v1` |
 | `record_type` | string | `trajectory` |
-| `task_category` | string | One of the 7 categories below |
+| `task_category` | string | One of the 7 categories above |
 | `difficulty` | string | `easy`, `medium`, `hard`, `expert` |
 | `record_shape` | string | `tool_trajectory`, `multi_turn`, `verification` |
 | `source_type` | string | `Tokenrouter` |
@@ -86,48 +206,11 @@ Every record is one JSONL line with the `trajectory-v1` fields:
 | `environment` | object | `{"image", "workdir", "network", "seed"}` |
 | `tools` | object[] | Typed function declarations |
 | `constraints` | string[] | Machine-readable task constraints |
-| `messages` | object[] | Conversation: system → user → (assistant/tool)* → assistant |
+| `messages` | object[] | system → user → (assistant/tool)* → assistant |
 | `outcome` | object | `{"status", "termination_reason", "steps", "tool_calls", "final_answer"}` |
 
 In `train.parquet`, `tags`, `environment`, `tools`, `constraints`, `messages`,
 `outcome`, and `verification` are JSON strings. Parse them with `json.loads()`.
-
-## Composition
-
-### By category
-
-| Category | Records |
-|---|---:|
-| clarification-boundary | 540 |
-| self-verification | 540 |
-| requirement-change | 450 |
-| agent-delegation | 390 |
-| environment-recovery | 390 |
-| context-and-memory-management | 360 |
-| large-scale-refactor | 330 |
-
-### By difficulty
-
-| Difficulty | Records |
-|---|---:|
-| easy | 150 |
-| medium | 600 |
-| hard | 1,350 |
-| expert | 900 |
-
-### By shape
-
-| Shape | Records |
-|---|---:|
-| multi_turn | 1,290 |
-| tool_trajectory | 1,170 |
-| verification | 540 |
-
-### By verification
-
-| Status | Records |
-|---|---:|
-| unverified | 3,000 |
 
 ## Usage
 
@@ -194,8 +277,7 @@ ds = ds.map(parse_record)
 - **No execution verification.** All 3,000 records are unverified; no tool was
   actually executed.
 - **No full semantic audit.** v4 passed structural and dedup gates; it has not
-  been subjected to the line-by-line semantic audit that v3 received. Inspect
-  samples before relying on it.
+  been subjected to the line-by-line semantic audit that v3 received.
 - **Simulated tool results.** Every result is authored, not executed.
 - **English-only.**
 - **No safety alignment guarantee.** Security and refusal examples exist, but

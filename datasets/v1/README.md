@@ -27,6 +27,15 @@ reasoning, and a small behavior pilot.
 This is the **v1 / legacy** corpus. The multi-turn tool-trajectory corpus is a
 separate release (`v2`) and is not mixed into this dataset.
 
+## Training order
+
+These corpora are one interconnected four-stage curriculum: **v1 → v2 → v3 → v4**.
+v1 is the one-shot foundation; v2 adds multi-turn tool trajectories; v3 adds
+instruction hierarchy and long-horizon agentic behavior; v4 adds clarification,
+requirement changes and delegation. **Do not train v3 or v4 without v1/v2** —
+they assume the foundations and tool patterns introduced earlier. Evaluate after
+each stage.
+
 ## Status — read this before training
 
 | Property | Value |

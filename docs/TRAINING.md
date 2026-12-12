@@ -105,9 +105,12 @@ v3 adds three packaging constraints:
 | Checkpoint interval | every 50 steps, 3 kept |
 | Checkpoint location | Google Drive |
 
-Run v1 first. Then set `DATASET_VERSION = "v2"`. To continue v2 from the v1
-adapter, set `ADAPTER_DIR` to the v1 output directory; leave it empty to train v2
-from the base model.
+Run the corpora in order: **v1 → v2 → v3 → v4**. They are one interconnected
+curriculum; do not train v3 or v4 in isolation. If compute is limited, train
+v1+v2 before adding v3, and keep each stage adapter separate.
+
+To continue a stage from the previous adapter, set `ADAPTER_DIR` to the previous
+stage output; leave it empty to train from the base model.
 
 ## Loss masking
 

@@ -35,6 +35,70 @@ Hugging Face: [v1](https://huggingface.co/datasets/Muhammedzubair10/DeepSeek-V4.
 
 Collection: [Qwen 3.5 4B Distilled Corpora](https://huggingface.co/collections/Muhammedzubair10/qwen-35-4b-distilled-corpora-6b1d31540a6b14db7fc97455)
 
+## Composition at a glance
+
+| Version | Records | Total chars | Avg chars | Longest chars | Shortest chars | Qwen3.5 tokens |
+|---|---:|---:|---:|---:|---:|---:|
+| v1 | 5,800 | 39,465,671 | 6,804 | 30,014 | 1,070 | 9,998,520 |
+| v2 | 5,200 | 18,661,630 | 3,589 | 10,740 | 461 | 7,216,478 |
+| v3 | 5,000 | 28,504,061 | 5,701 | 29,252 | 1,422 | 11,371,429 |
+| v4 | 3,000 | 17,011,186 | 5,670 | 20,498 | 1,115 | 6,932,624 |
+| **Total** | **19,000** | **103,642,548** | **5,455** | **30,014** | **461** | **35,519,051** |
+
+Character counts are visible conversation text: message `content` plus tool-call
+argument JSON. Metadata and JSON punctuation outside the messages are excluded.
+Token counts use the Qwen3.5 tokenizer and chat template.
+
+## Why this corpus is different
+
+- **Structured authoring, not an API dump.** Every record was assigned a slot
+  (ID, category, difficulty, shard, shape, behavior target) before writing.
+- **Strict fences and gates.** Records must pass the 17-field schema, typed
+  tool pairing, role order, outcome counts, final-answer equality, fabrication
+  scan, shard quotas and the 0.20 eight-word-shingle dedup gate.
+- **Only survivors are released.** Failed, duplicated and superseded records are
+  rejected; they do not enter the public corpus.
+- **Agent-authored and repaired.** WorkBuddy, ZCode, KimiCode and Hermes built
+  distinct shards; v3 also received a line-by-line semantic audit and repair
+  pass.
+- **Designed for agentic behavior.** The records target loop control, tool
+  recovery, constraint satisfaction, instruction hierarchy, incident command,
+  security boundaries and handoff decisions, not just prose imitation.
+- **Simulated tools are labeled.** Every tool result carries
+  `meta.simulated: true`, `meta.trust: "untrusted"` and an integer `exit_code`.
+
+## AI agents and generation cost
+
+The project used four coding-agent tools: **WorkBuddy**, **ZCode**,
+**KimiCode** and **Hermes**.
+
+| Usage block | Total tokens | Input tokens | Output tokens |
+|---|---:|---:|---:|
+| 1 | 872,693,119 | 865,286,135 | 7,406,984 |
+| 2 | 913,396,631 | 909,156,332 | 4,240,299 |
+| 3 | 2,414,157,596 | 2,393,753,743 | 20,403,853 |
+| 4 | 5,823,312,764 | 5,738,942,767 | 84,369,997 |
+| 5 | 1,360,490,370 | 1,326,200,297 | 34,290,073 |
+| **Total** | **11,384,050,480** | **11,233,339,274** | **150,711,206** |
+
+Total Tokenrouter usage: **11.38B tokens**, of which **11.23B input** and
+**150.7M output** (98.68% / 1.32%). This covers the full project, including
+authoring, repairs and audits; it is not per-version usage.
+
+## Recommended training order
+
+**v1 → v2 → v3 → v4.**
+
+The four corpora are one interconnected curriculum, not four unrelated
+datasets. v1 establishes one-shot coding and reasoning; v2 adds basic multi-turn
+tool use; v3 adds instruction hierarchy and long-horizon agentic behavior; v4
+adds clarification, requirement changes and delegation.
+
+**Do not train v3 or v4 in isolation.** A model trained only on v3 misses the
+foundations and basic tool patterns that v3 assumes. If compute is limited,
+train v1+v2 before adding v3; never start at v3. Evaluate after each stage.
+
+
 ## Training
 
 - **4B QLoRA:** Google Colab + [Unsloth](https://github.com/unslothai/unsloth);
