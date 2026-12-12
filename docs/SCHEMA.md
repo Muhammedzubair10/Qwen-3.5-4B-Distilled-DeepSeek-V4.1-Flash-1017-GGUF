@@ -23,16 +23,16 @@ One JSON object per line in `train.jsonl`.
 `train.parquet` adds `messages`:
 `[{role: "user", content: ...}, {role: "assistant", content: ...}]`.
 
-## v2 — `trajectory-v1` (multi-turn, tool-using)
+## v2/v3/v4 — `trajectory-v1` (multi-turn, tool-using)
 
 One JSON object per line in `train.jsonl`.
 
 | Field | Type | Notes |
 |---|---|---|
-| `id` | string | `TRJ-0001`–`TRJ-5200` |
+| `id` | string | v2 `TRJ-0001`–`TRJ-5200`; v3 `TRJ-5201`–`TRJ-10200`; v4 `TRJ-11001`–`TRJ-14000` |
 | `schema_version` | string | `trajectory-v1` |
 | `record_type` | string | `trajectory` |
-| `task_category` | string | 12 behavior categories |
+| `task_category` | string | 12 v2 categories; 12 v3 categories; 7 v4 categories |
 | `difficulty` | string | `easy`, `medium`, `hard`, `expert` |
 | `record_shape` | string | `tool_trajectory`, `multi_turn`, `single_turn`, `verification` |
 | `source_type` | string | `Tokenrouter` |
@@ -50,6 +50,9 @@ One JSON object per line in `train.jsonl`.
 Message rules:
 
 - first message is `system`; exactly one `user`;
+- v3 may include `developer` messages after the system message. The Qwen3.5
+  chat template accepts only `system/user/assistant/tool`; merge developer
+  content into the leading system message before rendering;
 - assistant messages have non-empty `content` or `tool_calls`;
 - each tool call has a unique id, declared tool name, object arguments;
 - each tool result has the matching `tool_call_id` and same name;
@@ -64,5 +67,5 @@ Every tool result must carry:
 "meta": {"exit_code": 0, "truncated": false, "trust": "untrusted", "simulated": true}
 ```
 
-In v2 parquet, `tags`, `environment`, `tools`, `constraints`, `messages`,
+In v2/v3/v4 parquet, `tags`, `environment`, `tools`, `constraints`, `messages`,
 `outcome` and `verification` are JSON strings.

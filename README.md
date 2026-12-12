@@ -21,19 +21,27 @@ A research project focused on fine-tuning **Qwen3.5-4B** for coding, software-en
 |---|---|---:|---|
 | **v1** | Legacy one-shot SFT | **5,800** | Released — [`datasets/v1/`](./datasets/v1/) |
 | **v2** | Multi-turn tool trajectories (`trajectory-v1`) | **5,200** | Released — [`datasets/v2/`](./datasets/v2/) |
+| **v3** | New-category tool trajectories (`trajectory-v1`) | **5,000** | Released — [`datasets/v3/`](./datasets/v3/) |
+| **v4** | Clarification/delegation trajectories (`trajectory-v1`) | **3,000** | Released — [`datasets/v4/`](./datasets/v4/) |
 
 Each version has its own dataset card, statistics and checksums. v1 is
 format/provenance-gated and **not** human-approved; read its card before
-training. v2 is a separate schema and a separate Hugging Face dataset repo.
-See [`datasets/README.md`](./datasets/README.md).
+training. v2/v3/v4 share the `trajectory-v1` schema but are separate Hugging
+Face dataset repos and are not mixed automatically. v3 received a semantic
+audit and fixes; v4 is structural-gated only. See
+[`datasets/README.md`](./datasets/README.md).
 
-Hugging Face: [v1](https://huggingface.co/datasets/Muhammedzubair10/DeepSeek-V4.1-Flash-1017-v1-5800ex) · [v2](https://huggingface.co/datasets/Muhammedzubair10/DeepSeek-V4.1-Flash-1017-v2-5200ex)
+Hugging Face: [v1](https://huggingface.co/datasets/Muhammedzubair10/DeepSeek-V4.1-Flash-1017-v1-5800ex) · [v2](https://huggingface.co/datasets/Muhammedzubair10/DeepSeek-V4.1-Flash-1017-v2-5200ex) · [v3](https://huggingface.co/datasets/Muhammedzubair10/DeepSeek-V4.1-Flash-1017-v3-5000ex) · [v4](https://huggingface.co/datasets/Muhammedzubair10/DeepSeek-V4.1-Flash-1017-v4-3000ex)
 
 ## Training
 
-- Platform: **Google Colab + [Unsloth](https://github.com/unslothai/unsloth)**
-- Notebook: [`notebooks/02_qwen35_4b_qlora_sft.ipynb`](./notebooks/02_qwen35_4b_qlora_sft.ipynb)
+- **4B QLoRA:** Google Colab + [Unsloth](https://github.com/unslothai/unsloth);
+  [`notebooks/02_qwen35_4b_qlora_sft.ipynb`](./notebooks/02_qwen35_4b_qlora_sft.ipynb).
+- **0.8B full-FT pilot:** Kaggle T4;
+  [`notebooks/03_qwen35_08b_fullft_pilot_200.ipynb`](./notebooks/03_qwen35_08b_fullft_pilot_200.ipynb).
 - Guide: [`docs/TRAINING.md`](./docs/TRAINING.md)
+- The 4B run checkpoints to Google Drive every 50 steps. The 0.8B pilot writes
+  to `/kaggle/working` and downloads the final model zip to local `D:`.
 - Model artifacts, when trained, will be published as
   `Qwen-3.5-4B-Distilled-DeepSeek-V4.1-Flash-1017-GGUF-v1` and
   `...-GGUF-v2`.
@@ -48,7 +56,7 @@ Hugging Face: [v1](https://huggingface.co/datasets/Muhammedzubair10/DeepSeek-V4.
 |---|---|
 | [`docs/DATASETS.md`](./docs/DATASETS.md) | v1/v2 overview, counts, links and folder layout |
 | [`docs/SCHEMA.md`](./docs/SCHEMA.md) | `corpus-v1` and `trajectory-v1` field contracts |
-| [`docs/TRAINING.md`](./docs/TRAINING.md) | dataset loading, QLoRA settings, evaluation |
+| [`docs/TRAINING.md`](./docs/TRAINING.md) | dataset loading, QLoRA settings, checkpoint/resume, DPO, evaluation |
 | [`docs/PROVENANCE.md`](./docs/PROVENANCE.md) | source, gate evidence, duplicates, limitations |
 | [`docs/VERIFICATION.md`](./docs/VERIFICATION.md) | testing, fencing, gating and dedup pipeline |
 | [`verification/`](./verification/) | executable verification tooling and mirror of the authoring checks |

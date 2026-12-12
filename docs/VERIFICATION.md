@@ -137,9 +137,36 @@ Current result:
 ```
 v1: PASS (5800 records, teacher DeepSeek-V4.1-Flash-1017)
 v2: PASS (5200 records, teacher DeepSeek-V4.1-Flash-1017)
+v3: PASS (5000 records, teacher DeepSeek-V4.1-Flash-1017)
+v4: PASS (3000 records, teacher DeepSeek-V4.1-Flash-1017)
 ```
 
 `pytest tests/test_release_validation.py -q` → 1 passed.
+
+## v3 and v4 release gates
+
+Both use the same `trajectory-v1` gate as v2 and were validated from the merged
+batch files:
+
+| Check | v3 | v4 |
+|---|---:|---:|
+| Records | 5,000 | 3,000 |
+| Unique IDs / prompts | 5,000 / 5,000 | 3,000 / 3,000 |
+| Schema/validation errors | 0 | 0 |
+| Exact duplicate prompts | 0 | 0 |
+| Near duplicates at 0.20 | 0 | 0 |
+| Worst 8-word overlap | 0.1957 | 0.1017 |
+| Unverified execution claims | 0 | 0 |
+| Bad tool metadata | 0 | 0 |
+
+v3 also received a semantic audit and a 2026-12-12 re-check of the known hard
+defects: arithmetic/reconciliation, incident fix-forward branches, ledger
+restatements, missing constraints, escape artefacts, assistant `meta` blocks,
+and the missing user message in `TRJ-9410`. v3 remains unverified and
+not human-approved.
+
+v4 passed the structural, provenance, dedup and fabrication gates but has **not**
+received the same line-by-line semantic audit. Its card says so explicitly.
 
 ## What is not published
 

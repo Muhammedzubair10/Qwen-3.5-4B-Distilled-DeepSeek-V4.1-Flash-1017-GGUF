@@ -5,3 +5,10 @@ datasets/v1/train.parquet binary
 datasets/v2/train.jsonl -text
 datasets/v2/checksums.sha256 -text
 datasets/v2/train.parquet binary
+
+datasets/v3/train.jsonl -text
+datasets/v3/checksums.sha256 -text
+datasets/v3/train.parquet binary
+datasets/v4/train.jsonl -text
+datasets/v4/checksums.sha256 -text
+datasets/v4/train.parquet binary

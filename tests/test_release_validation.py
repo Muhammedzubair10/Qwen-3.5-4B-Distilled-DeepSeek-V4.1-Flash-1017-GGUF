@@ -1,4 +1,4 @@
-"""Smoke-test the released v1/v2 datasets."""
+"""Smoke-test the released v1-v4 datasets."""
 from __future__ import annotations
 
 import pathlib
@@ -18,3 +18,5 @@ def test_release_validation() -> None:
     assert result.returncode == 0, result.stdout + result.stderr
     assert "v1: PASS" in result.stdout
     assert "v2: PASS" in result.stdout
+    assert "v3: PASS" in result.stdout
+    assert "v4: PASS" in result.stdout

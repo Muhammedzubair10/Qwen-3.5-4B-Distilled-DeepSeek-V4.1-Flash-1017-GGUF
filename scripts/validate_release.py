@@ -1,4 +1,4 @@
-"""Validate the released v1 and v2 datasets without a GPU.
+"""Validate the released v1, v2, v3 and v4 datasets without a GPU.
 
     python scripts/validate_release.py
     python scripts/validate_release.py --root .
@@ -52,7 +52,7 @@ def check_checksums(version_dir: pathlib.Path, errors: list[str]) -> None:
 
 
 def validate(root: pathlib.Path, version: str, fields: set[str],
-             prompt_field: str | None) -> list[str]:
+             prompt_field) -> list[str]:
     errors: list[str] = []
     d = root / "datasets" / version
     stats = json.loads((d / "stats.json").read_text(encoding="utf-8"))
@@ -82,11 +82,13 @@ def validate(root: pathlib.Path, version: str, fields: set[str],
         if r.get("verification_status") != "unverified":
             errors.append(f"{version}: {r.get('id')} verification_status "
                           f"{r.get('verification_status')!r}")
-        if version == "v2":
+        if version in ("v2", "v3", "v4"):
             v = r.get("verification") or {}
             if v.get("status") != "not_executed" or v.get("checks"):
                 errors.append(f"{version}: {r.get('id')} verification not clean")
-        if prompt_field:
+        if callable(prompt_field):
+            prompts.append(prompt_field(r))
+        elif prompt_field:
             prompts.append(r[prompt_field])
     if prompts and len(set(prompts)) != len(prompts):
         errors.append(f"{version}: duplicate prompts")
@@ -106,8 +108,16 @@ def main() -> int:
     args = ap.parse_args()
     root = pathlib.Path(args.root).resolve()
     errors = []
+    def first_user(record: dict) -> str:
+        for message in record.get("messages", []):
+            if message.get("role") == "user":
+                return message.get("content") or ""
+        return ""
+
     errors += validate(root, "v1", V1_FIELDS, "user_prompt")
     errors += validate(root, "v2", V2_FIELDS, None)
+    errors += validate(root, "v3", V2_FIELDS, first_user)
+    errors += validate(root, "v4", V2_FIELDS, first_user)
     if errors:
         print("FAIL")
         for e in errors[:40]:
@@ -115,7 +125,7 @@ def main() -> int:
         if len(errors) > 40:
             print(f" ... and {len(errors) - 40} more")
         return 1
-    for version in ("v1", "v2"):
+    for version in ("v1", "v2", "v3", "v4"):
         stats = json.loads((root / "datasets" / version / "stats.json").read_text(
             encoding="utf-8"))
         print(f"{version}: PASS ({stats['total']} records, teacher {TEACHER})")

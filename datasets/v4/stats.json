@@ -1,0 +1,35 @@
+{
+  "schema_version": "trajectory-v1",
+  "generated_at": "2026-12-12T11:18:28+00:00",
+  "total": 3000,
+  "unique_ids": 3000,
+  "unique_prompts": 3000,
+  "by_category": {
+    "agent-delegation": 390,
+    "clarification-boundary": 540,
+    "context-and-memory-management": 360,
+    "environment-recovery": 390,
+    "large-scale-refactor": 330,
+    "requirement-change": 450,
+    "self-verification": 540
+  },
+  "by_difficulty": {
+    "easy": 150,
+    "expert": 900,
+    "hard": 1350,
+    "medium": 600
+  },
+  "by_shape": {
+    "multi_turn": 1290,
+    "tool_trajectory": 1170,
+    "verification": 540
+  },
+  "by_verification": {
+    "unverified": 3000
+  },
+  "teacher_model": "DeepSeek-V4.1-Flash-1017",
+  "source_type": "Tokenrouter",
+  "human_approved": false,
+  "verification_status": "unverified",
+  "note": "Format/provenance-gated, simulated-tool corpus. Every record is unverified and not executed."
+}
